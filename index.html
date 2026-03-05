@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Kristine Joy Igang - Computer Engineering Student Portfolio">
+    <meta name="keywords" content="portfolio,computer engineering,Kristine Joy Igang,University of Bohol">
+    <title>Kristine Joy Igang</title>
+
+    <!-- Favicon -->
+    <link href="assets/favicon.ico" rel="icon">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Vendor CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ======= HERO SECTION with embedded nav ======= -->
+    <section id="hero">
+
+        <!-- Anime background art -->
+        <div class="hero-bg-anime"></div>
+
+        <div class="hero-inner">
+            <!-- Name & Intro -->
+            <p class="hero-overline">Hello, I'm</p>
+            <h1 class="hero-name">KRISTINE JOY IGANG</h1>
+            <p class="hero-sub">
+                I'm a <span class="hero-highlight typed" data-typed-items="Computer Engineering Student"></span>
+                from <span class="hero-uni">University of Bohol</span>
+            </p>
+
+            <!-- Embedded Navigation -->
+            <nav class="hero-nav">
+                <a href="#hero" class="hn-link active">Home</a>
+                <a href="#about" class="hn-link">About</a>
+                <a href="#resume" class="hn-link">Resume</a>
+                <a href="#services" class="hn-link">Organizations</a>
+                <a href="#portfolio" class="hn-link">Projects</a>
+                <a href="#certificates" class="hn-link">Certificates</a>
+                <a href="#contact" class="hn-link">Contact</a>
+            </nav>
+
+            <!-- Social Icons -->
+            <div class="hero-socials">
+                <a href="https://www.facebook.com/kristinejoy.balazuelaigang?mibextid=ZbWKwL" target="_blank"
+                    title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/krisjoy88/" target="_blank" title="Instagram"><i
+                        class="bi bi-instagram"></i></a>
+                <a href="https://github.com/ikris19" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/kristine-joy-igang-8422353b2 " target="_blank" title="LinkedIn"><i
+                        class="bi bi-linkedin"></i></a>
+            </div>
+        </div>
+
+        <!-- Credit (bottom-right) -->
+        <div class="hero-credit">Designed by <span>Kristine Igang</span></div>
+
+        <!-- Mobile hamburger (shown only on small screens) -->
+        <button class="hero-mobile-toggle" id="mobileToggle" aria-label="Menu">
+            <i class="bi bi-list"></i>
+        </button>
+    </section><!-- End Hero -->
+
+
+    <!-- ======= About ======= -->
+    <section id="about" class="sec">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">Get To Know</span>
+                <h2>About Me</h2>
+            </div>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-4 text-center">
+                    <div class="about-img-frame">
+                        <img src="assets/self.png " alt="Kristine Joy Igang" class="img-fluid about-img">
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <h3 class="about-role">Computer Engineering Student</h3>
+                    <p class="about-desc fst-italic">
+                        A passionate and dedicated Computer Engineering student at the University of Bohol, driven
+                        by a love for technology and creative problem-solving.
+                    </p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <ul class="about-list">
+                                <li><i class="bi bi-chevron-right"></i> <strong>Name:</strong> <span>Kristine Joy B.
+                                        Igang</span></li>
+                                <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>09701534910</span>
+                                </li>
+                                <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>San Vicente,
+                                        Maribojoc, Bohol</span></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="about-list">
+                                <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>BS Computer
+                                        Engineering</span></li>
+                                <li><i class="bi bi-chevron-right"></i> <strong>School:</strong> <span>University of
+                                        Bohol</span></li>
+                                <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong>
+                                    <span>kjbigang@universityofbohol.edu.ph</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="about-bio">
+                        I am driven by curiosity and a passion for solving problems through technology. My coursework
+                        and personal projects have given me hands-on experience with programming languages, hardware
+                        systems, and software development.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="row g-4 mt-4 justify-content-center">
+                <div class="col-lg-3 col-md-6">
+                    <div class="int-card"><i class="bi bi-cpu-fill"></i>
+                        <h3 id="count-software" class="fw-bold mb-1 mt-3">0</h3>
+                        <p class="mb-0">Software Projects</p>
+                    </div>
+
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="int-card"><i class="bi bi-tools"></i>
+                        <h3 id="count-hardware" class="fw-bold mb-1 mt-3">0</h3>
+                        <p class="mb-0">Hardware Projects</p>
+                    </div>
+
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="int-card"><i class="bi bi-award-fill"></i>
+                        <h3 id="count-certificates" class="fw-bold mb-1 mt-3">0</h3>
+                        <p class="mb-0">Certificates</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= Resume ======= -->
+    <section id="resume" class="sec sec-dark">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">My Background</span>
+                <h2>Resume</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="res-block">
+                        <h3 class="res-block-title"><i class="bi bi-person-lines-fill"></i> Summary</h3>
+                        <div class="res-item">
+                            <h4>Kristine Joy B. Igang</h4>
+                            <p class="fst-italic">An enthusiastic Computer Engineering student with hands-on experience
+                                in programming, embedded systems, and software development.</p>
+                            <ul>
+                                <li>Maribojoc, Bohol, Philippines</li>
+                                <li>09701534910</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="res-block mt-4">
+                        <h3 class="res-block-title"><i class="bi bi-mortarboard-fill"></i> Education</h3>
+                        <div class="res-item">
+                            <h4>BS in Computer Engineering</h4>
+                            <span class="res-badge">2023 – Present</span>
+                            <p><em>University of Bohol, Tagbilaran City</em></p>
+                        </div>
+                        <div class="res-item">
+                            <h4>Accountancy, Business &amp; Management</h4>
+                            <span class="res-badge">2017 – 2023</span>
+                            <p><em>Saint Vincent Institute, Maribojoc, Bohol</em></p>
+                        </div>
+                        <div class="res-item">
+                            <h4>Elementary Education</h4>
+                            <span class="res-badge">2011 – 2016</span>
+                            <p><em>Lincod Elementary School, Maribojoc, Bohol</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="res-block">
+                        <h3 class="res-block-title"><i class="bi bi-code-slash"></i> Technical Skills</h3>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>HTML / CSS</span><span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>Java</span><span>70%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>Python</span><span>75%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>C / C++</span><span>70%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>MATLAB</span><span>65%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="65%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-meta"><span>Arduino / Embedded</span><span>90%</span></div>
+                            <div class="skill-bar">
+                                <div class="skill-bar-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download
+                        class="btn-dl mt-4 d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-download"></i> Download Resume PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= Organizations ======= -->
+    <section id="services" class="sec">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">Extracurricular</span>
+                <h2>Organizations</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="org-card">
+                        <div class="org-icon"><i class="bi bi-cpu"></i></div>
+                        <h4>COMPESA</h4>
+                        <p>Computer Engineering Students Association — Auditor (2024-2025)</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="org-card">
+                        <div class="org-icon"><i class="bi bi-cpu"></i></div>
+                        <h4>COMPESA</h4>
+                        <p>Computer Engineering Students Association — Treasurer (2025-2026)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= Projects ======= -->
+    <section id="portfolio" class="sec sec-dark">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">What I've Built</span>
+                <h2>Projects</h2>
+            </div>
+            <div class="port-filters mb-4">
+                <button class="pf-btn active" data-filter="*">All</button>
+                <button class="pf-btn" data-filter=".f-software">Software</button>
+                <button class="pf-btn" data-filter=".f-hardware">Hardware</button>
+                <button class="pf-btn" data-filter=".f-web">Web</button>
+            </div>
+            <div class="row g-4 portfolio-container">
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/c final.jpg" alt="Land Use Inventory">
+                            <div class="proj-overlay"><a href="assets/c final.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a href="#"><i
+                                        class="bi bi-link-45deg"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Land Use Inventory</h4><span>C Programming</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-web">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Web Design.jpg" alt="Self-Introduction Webpage">
+                            <div class="proj-overlay"><a href="assets/Web Design.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a href="#"><i
+                                        class="bi bi-link-45deg"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Self-Introduction Webpage</h4><span>HTML / CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Java Application.jpg" alt="Java Login Application">
+                            <div class="proj-overlay"><a href="assets/Java Application.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a href="#"><i
+                                        class="bi bi-link-45deg"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Java Login Application</h4><span>Java / Swing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-web f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/midterm.png" alt="Web Application">
+                            <div class="proj-overlay"><a href="assets/midterm.png" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a href="#"><i
+                                        class="bi bi-link-45deg"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Web Application</h4><span>Java / HTML / CSS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/python.jpg" alt="Python Root Finder">
+                            <div class="proj-overlay"><a href="assets/python.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a
+                                    href="https://github.com/ikris19/Python-Root-Finder" target="_blank"><i
+                                        class="bi bi-github"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Python Root Finder</h4><span>Python</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/sumohockeybot.jpg" alt="Sumobot / Hockeybot">
+                            <div class="proj-overlay"><a href="assets/sumohockeybot.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a
+                                    href="https://github.com/ikris19/Sumobot-Hockeybot-" target="_blank"><i
+                                        class="bi bi-github"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Sumobot / Hockeybot</h4><span>Arduino / Robotics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/matlab.jpg" alt="MATLAB Root Finder">
+                            <div class="proj-overlay"><a href="assets/matlab.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a
+                                    href="https://github.com/ikris19/Matlab-" target="_blank"><i
+                                        class="bi bi-github"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>MATLAB Root Finder</h4><span>MATLAB</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/system.png" alt="Lab Management System">
+                            <div class="proj-overlay"><a href="assets/system.png" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a><a href="#"><i
+                                        class="bi bi-link-45deg"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Lab Management System</h4><span>Full Stack</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/PCB Design.jpg" alt="PCB Design">
+                            <div class="proj-overlay"><a href="assets/PCB Design.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>PCB Design</h4><span>Hardware</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Multilevel Preemptive Scheduler.jpg"
+                                alt="Multilevel Preemptive Scheduler">
+                            <div class="proj-overlay"><a href="assets/Multilevel Preemptive Scheduler.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Multilevel Preemptive Scheduler</h4><span>Software</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware f-software f-web">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img
+                                src="assets/IOT-BASED SMART FIRE ALARM AND SUPRESSION SYSTEM WITH TELEGRAM NOTIFICATION.jpg"
+                                alt="IoT Smart Fire Alarm">
+                            <div class="proj-overlay"><a
+                                    href="assets/IOT-BASED SMART FIRE ALARM AND SUPRESSION SYSTEM WITH TELEGRAM NOTIFICATION.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>IoT Smart Fire Alarm</h4><span>Hardware / Software</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Sumobot.jpg" alt="Sumobot">
+                            <div class="proj-overlay"><a href="assets/Sumobot.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Sumobot</h4><span>Hardware / Robotics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Library Management System.jpg"
+                                alt="Library Management System">
+                            <div class="proj-overlay"><a href="assets/Library Management System.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Library Management System</h4><span>Software</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-software">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/Binary Tree Visualizer.jpg"
+                                alt="Binary Tree Visualizer">
+                            <div class="proj-overlay"><a href="assets/Binary Tree Visualizer.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>Binary Tree Visualizer</h4><span>Software</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware f-software f-web">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/iot based smart car park system.jpg"
+                                alt="IoT Based Smart Car Park System">
+                            <div class="proj-overlay">
+                                <a href="assets/iot based smart car park system.jpg" class="portfolio-lightbox"
+                                    data-gallery="pg"><i class="bi bi-zoom-in"></i></a>
+                                <a href="#" title="Firebase Online Access"><i class="bi bi-link-45deg"></i></a>
+                            </div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>IoT Smart Car Park System</h4><span>Hardware / Software / Web</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/3-BIT TO 16-SEGMENT LETTER DECODER SEMIFINAL.jpg"
+                                alt="3-Bit to 16-Segment Letter Decoder Semi-Finals">
+                            <div class="proj-overlay"><a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER SEMIFINAL.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>3-Bit to 16-Segment Decoder</h4><span>Semi-Finals | Digital Logic</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 portfolio-item f-hardware">
+                    <div class="proj-card">
+                        <div class="proj-img-wrap"><img src="assets/3-BIT TO 16-SEGMENT LETTER DECODER MIDTERM.jpg"
+                                alt="3-Bit to 16-Segment Letter Decoder Midterm">
+                            <div class="proj-overlay"><a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER MIDTERM.jpg"
+                                    class="portfolio-lightbox" data-gallery="pg"><i class="bi bi-zoom-in"></i></a></div>
+                        </div>
+                        <div class="proj-info">
+                            <h4>3-Bit to 16-Segment Decoder</h4><span>Midterm | Digital Logic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= Certificates ======= -->
+    <section id="certificates" class="sec">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">My Credentials</span>
+                <h2>Certificates</h2>
+            </div>
+            <div class="row g-4 certificates-grid">
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/2nd place hockeybot.png" alt="2nd Place Hockeybot"
+                                class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>2nd PLACE</h4>
+                                    <p>HOCKEYBOT</p>
+                                    <p><b>COMPETITION</b><br> Awarded 2nd place in Hockeybot competition.</p>
+                                </div>
+                                <a href="assets/Certificates/2nd place hockeybot.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>2nd Place Hockeybot</h4>
+                            <p>Competition Achievement</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/AI and prompt Engineering in Educational Settings.png"
+                                alt="AI and Prompt Engineering" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>AI & PROMPT</h4>
+                                    <p>ENGINEERING</p>
+                                    <p><b>SEMINAR</b><br> ICPEP Seminar on AI and Prompt Engineering.</p>
+                                </div>
+                                <a href="assets/Certificates/AI and prompt Engineering in Educational Settings.png"
+                                    class="cert-lightbox" data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>AI & Prompt Engineering</h4>
+                            <p>ICPEP Seminar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/AVR ASSEMBLY LANGUAGE.png" alt="AVR Assembly Language"
+                                class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>AVR</h4>
+                                    <p>ASSEMBLY</p>
+                                    <p><b>TECHNICAL</b><br> Certificate in AVR Assembly Language.</p>
+                                </div>
+                                <a href="assets/Certificates/AVR ASSEMBLY LANGUAGE.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>AVR Assembly Language</h4>
+                            <p>Technical Certificate</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/COMFESTA.jpg" alt="COMFESTA" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>COMPFESTA</h4>
+                                    <p>HACKATHON</p>
+                                    <p><b>EVENT</b><br> GATEFLOW Hackathon Participant.</p>
+                                </div>
+                                <a href="assets/Certificates/COMFESTA.jpg" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>COMPFESTA Hackathon</h4>
+                            <p>GATEFLOW – Participant</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/CRYPTALK.png" alt="CRYPTALK" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>CRYPTALK</h4>
+                                    <p>WORKSHOP</p>
+                                    <p><b>CRYPTOGRAPHY</b><br> Certificate in Cryptography Workshop.</p>
+                                </div>
+                                <a href="assets/Certificates/CRYPTALK.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>CRYPTALK</h4>
+                            <p>Cryptography Workshop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/HOCKEYBOT.png" alt="HOCKEYBOT" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>HOCKEYBOT</h4>
+                                    <p>PROJECT</p>
+                                    <p><b>ROBOTICS</b><br> Certificate in Hockeybot Robotics.</p>
+                                </div>
+                                <a href="assets/Certificates/HOCKEYBOT.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Hockeybot Project</h4>
+                            <p>Robotics Competition</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/Hybrid AGV-drone using YOLOv8 and Arduino-Rasberry Pi for defect detection and structural health monitoring in built infrastracture.png"
+                                alt="Hybrid AGV-drone Project" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>HYBRID</h4>
+                                    <p>AGV-DRONE</p>
+                                    <p><b>PROJECT</b><br> YOLOv8 & Arduino Implementation.</p>
+                                </div>
+                                <a href="assets/Certificates/Hybrid AGV-drone using YOLOv8 and Arduino-Rasberry Pi for defect detection and structural health monitoring in built infrastracture.png"
+                                    class="cert-lightbox" data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Hybrid AGV-drone Project</h4>
+                            <p>YOLOv8 & Arduino Implementation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/Knowledge ans Skill Festival.png"
+                                alt="Knowledge and Skill Festival" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>KNOWLEDGE</h4>
+                                    <p>FESTIVAL</p>
+                                    <p><b>EVENT</b><br> Knowledge and Skill Festival Participant.</p>
+                                </div>
+                                <a href="assets/Certificates/Knowledge ans Skill Festival.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Knowledge and Skill Festival</h4>
+                            <p>Technical Festival</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/Mathlab.png" alt="MATLAB" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>MATLAB</h4>
+                                    <p>MATHWORKS</p>
+                                    <p><b>COURSE</b><br> Awarded a certificate for completing MATLAB COURSE.</p>
+                                </div>
+                                <a href="assets/Certificates/Mathlab.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>MATLAB Certificate</h4>
+                            <p>MathWorks Certification</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/PCB.jpg" alt="PCB" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>PCB</h4>
+                                    <p>DESIGN</p>
+                                    <p><b>WORKSHOP</b><br> Community Impact Award.</p>
+                                </div>
+                                <a href="assets/Certificates/PCB.jpg" class="cert-lightbox" data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>PCB Design Workshop</h4>
+                            <p>Community Impact Award</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/PORTFOLIO.png" alt="Portfolio" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>PORTFOLIO</h4>
+                                    <p>WORKSHOP</p>
+                                    <p><b>DEVELOPMENT</b><br> COMPESA Workshop Certificate.</p>
+                                </div>
+                                <a href="assets/Certificates/PORTFOLIO.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Portfolio Development</h4>
+                            <p>COMPESA Workshop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/PSITE Certificate.png" alt="PSITE Certificate"
+                                class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>PSITE</h4>
+                                    <p>CERTIFICATE</p>
+                                    <p><b>ORGANIZATION</b><br> Information Technology Education.</p>
+                                </div>
+                                <a href="assets/Certificates/PSITE Certificate.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>PSITE Certificate</h4>
+                            <p>Information Technology Education</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/SOFTWARE DEVELOPMENT.jpg" alt="Software Development"
+                                class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>SOFTWARE</h4>
+                                    <p>DEVELOPMENT</p>
+                                    <p><b>TRAINING</b><br> Technical Training Certificate.</p>
+                                </div>
+                                <a href="assets/Certificates/SOFTWARE DEVELOPMENT.jpg" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Software Development</h4>
+                            <p>Technical Training</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/SUMOBOT.png" alt="SUMOBOT" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>SUMOBOT</h4>
+                                    <p>PROJECT</p>
+                                    <p><b>ROBOTICS</b><br> Certificate in Sumobot Robotics.</p>
+                                </div>
+                                <a href="assets/Certificates/SUMOBOT.png" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Sumobot Project</h4>
+                            <p>Robotics Competition</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/The_Power_of_Project_Management_Certificate_of_Participation.png"
+                                alt="Project Management Certificate" class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>PROJECT</h4>
+                                    <p>MANAGEMENT</p>
+                                    <p><b>CERTIFICATE</b><br> Certificate of Participation.</p>
+                                </div>
+                                <a href="assets/Certificates/The_Power_of_Project_Management_Certificate_of_Participation.png"
+                                    class="cert-lightbox" data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Project Management</h4>
+                            <p>Certificate of Participation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="cert-card">
+                        <div class="cert-image-wrap">
+                            <img src="assets/Certificates/Game Development.jpg" alt="Game Development Seminar Speaker"
+                                class="cert-image">
+                            <div class="cert-image-overlay">
+                                <div class="cert-info">
+                                    <h4>GAME</h4>
+                                    <p>DEVELOPMENT</p>
+                                    <p><b>SPEAKER</b><br> Seminar on 2D Game Development.</p>
+                                </div>
+                                <a href="assets/Certificates/Game Development.jpg" class="cert-lightbox"
+                                    data-gallery="cert-gallery">
+                                    <i class="bi bi-plus-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cert-details">
+                            <h4>Game Development</h4>
+                            <p>Seminar Speaker</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= Contact ======= -->
+    <section id="contact" class="sec sec-dark">
+        <div class="container">
+            <div class="sec-title">
+                <span class="sec-label">Get In Touch</span>
+                <h2>Contact Me</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <div class="con-info-item"><i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>San Vicente, Maribojoc, Bohol, Philippines</p>
+                        </div>
+                    </div>
+                    <div class="con-info-item"><i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>kjbigang@universityofbohol.edu.ph</p>
+                        </div>
+                    </div>
+                    <div class="con-info-item"><i class="bi bi-phone-fill"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>09701534910</p>
+                        </div>
+                    </div>
+                    <div class="contact-socials mt-4">
+                        <a href="https://www.facebook.com/kristinejoy.balazuelaigang?mibextid=ZbWKwL" target="_blank"><i
+                                class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/krisjoy88/" target="_blank"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="https://github.com/ikris19" target="_blank"><i class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <form action="https://formspree.io/f/your-form-id" method="post" class="con-form">
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" name="name" placeholder="Your Name" required></div>
+                            <div class="col-md-6"><input type="email" name="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="col-12"><input type="text" name="subject" placeholder="Subject" required></div>
+                            <div class="col-12"><textarea name="message" rows="7" placeholder="Your Message"
+                                    required></textarea></div>
+                            <div class="col-12"><button type="submit">Send Message <i
+                                        class="bi bi-send ms-2"></i></button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+        <div class="container text-center">
+            <p>&copy; 2025 <strong>Kristine Joy Igang</strong> — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#hero" class="back-to-top" title="Back to Top"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNav">
+        <button class="mobile-nav-close" id="mobileNavClose"><i class="bi bi-x-lg"></i></button>
+        <a href="#hero" class="mno-link">Home</a>
+        <a href="#about" class="mno-link">About</a>
+        <a href="#resume" class="mno-link">Resume</a>
+        <a href="#services" class="mno-link">Organizations</a>
+        <a href="#portfolio" class="mno-link">Projects</a>
+        <a href="#certificates" class="mno-link">Certificates</a>
+        <a href="#contact" class="mno-link">Contact</a>
+    </div>
+
+
+    <!-- Vendor JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/js/glightbox.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3.0.6/dist/isotope.pkgd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
