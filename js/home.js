@@ -175,7 +175,7 @@
             const nx = Math.max(-1, Math.min(1, (px - r.x) / r.w * 2 - 1)), ny = Math.max(-1, Math.min(1, (py - r.y) / r.h * 2 - 1));
             pic.style.transform = `perspective(900px) translateY(-6px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg)`;
         };
-        [$('#projGrid'), $('#rail')].filter(Boolean).forEach(area => {
+        [$('#projGrid'), $('#certGrid')].filter(Boolean).forEach(area => {
             area.addEventListener('pointermove', e => {
                 const a = e.target.closest('.proj-img, .cert'), el = a && (a.matches('.cert') ? a.querySelector('img') : a);
                 if (el !== pic) {
@@ -217,34 +217,6 @@
         rearrange();
     }));
 
-    let moved = false;      // true while the certificate row is being dragged
-    if ($('#rail')) {
-        /* ── Certificates: arrows, and drag with the mouse ── */
-        const rail = $('#rail'), prev = $('#railPrev'), next = $('#railNext'), certs = $$('.cert');
-        const ends = new IntersectionObserver(entries => entries.forEach(e => {
-            if (e.target === certs[0]) prev.disabled = e.isIntersecting;
-            if (e.target === certs[certs.length - 1]) next.disabled = e.isIntersecting;
-        }), { root: rail, threshold: 0.95 });
-        ends.observe(certs[0]); ends.observe(certs[certs.length - 1]);
-        const slide = dir => rail.scrollBy({ left: dir * Math.max(300, rail.clientWidth * 0.7), behavior: calm ? 'auto' : 'smooth' });
-        prev.addEventListener('click', () => slide(-1));
-        next.addEventListener('click', () => slide(1));
-
-        let startX = 0, startLeft = 0;
-        const drag = e => {
-            if (Math.abs(e.clientX - startX) > 6) { moved = true; rail.classList.add('drag'); }
-            if (moved) rail.scrollLeft = startLeft - (e.clientX - startX);
-        };
-        rail.addEventListener('pointerdown', e => {
-            moved = false;
-            if (e.pointerType !== 'mouse' || e.button) return;
-            startX = e.clientX; startLeft = rail.scrollLeft;
-            addEventListener('pointermove', drag);
-            addEventListener('pointerup', () => { removeEventListener('pointermove', drag); rail.classList.remove('drag'); }, { once: true });
-        });
-        rail.addEventListener('dragstart', e => e.preventDefault());
-    }
-
     /* ── Image viewer ── */
     const viewer = $('#viewer'), vImg = viewer.querySelector('img'), vTitle = viewer.querySelector('strong'), vText = viewer.querySelector('span');
     let set = [], at = 0;
@@ -262,7 +234,6 @@
         const a = e.target.closest('[data-gallery]');
         if (!a || !viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
-        if (moved) { moved = false; return; }       // it was a drag, not a click
         set = $$(`[data-gallery="${a.dataset.gallery}"]`).filter(x => !x.closest('[hidden]'));
         show(set.indexOf(a));
         viewer.showModal();

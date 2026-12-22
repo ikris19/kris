@@ -160,15 +160,9 @@ h1 span { display: block; }
 .more a { display: inline-block; padding-block: 8px; font-weight: 600; color: var(--pink); text-decoration: none; }
 
 /* ── Certificates ── */
-.rail-btns { display: flex; gap: 8px; }
-.rail-btns button { width: 46px; height: 46px; border: 1px solid var(--edge); border-radius: 10px; background: none; color: var(--ink); transition: background-color .2s, opacity .2s; }
-.rail-btns button:hover:not(:disabled) { background: rgb(255 255 255 / .08); }
-.rail-btns button:disabled { opacity: .35; cursor: default; }
-.rail { --pad: max((100% - 1200px) / 2, clamp(20px, 5vw, 80px)); display: flex; gap: 24px; padding: 4px var(--pad) 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.rail.drag { cursor: grabbing; scroll-snap-type: none; }
-.cert { flex: 0 0 min(384px, 82vw); scroll-snap-align: start; text-decoration: none; user-select: none; }
-.cert img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
+.cert-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.cert { text-decoration: none; }
+.cert img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
 .cert p { margin-top: 4px; }
 .cert:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
 
@@ -232,7 +226,6 @@ h1 span { display: block; }
    Everything here moves with transform, translate, scale or opacity,
    and only the one thing under the pointer moves. */
 @media (hover: hover) and (pointer: fine) {
-    .rail { cursor: grab; }
     .zoom { opacity: 0; scale: .6; }
     .proj-img:is(:hover, :focus-visible) .zoom { opacity: 1; scale: 1; }
     .proj-img:is(:hover, :focus-visible) img { transform: scale(1.06); }
@@ -252,9 +245,8 @@ h1 span { display: block; }
     .org-roles li:hover span { translate: -10px 0; }
     .org-roles li:hover::before { opacity: 1; transform: none; }
     .filters button:hover::before { opacity: 1; transform: none; }
-    .rail-btns button:hover:not(:disabled) { translate: 0 -2px; }
-    #railNext:hover:not(:disabled) .bi, .v-next:hover .bi { translate: 4px 0; }
-    #railPrev:hover:not(:disabled) .bi, .v-prev:hover .bi { translate: -4px 0; }
+    .v-next:hover .bi { translate: 4px 0; }
+    .v-prev:hover .bi { translate: -4px 0; }
     .v-close:hover .bi { rotate: 90deg; }
     .gh:hover .bi { rotate: -12deg; scale: 1.2; }
     .form :is(input, textarea):hover { border-color: var(--ink); }
@@ -273,11 +265,10 @@ h1 span { display: block; }
 .portrait { border-radius: 16px; overflow: hidden; }
 .form label:focus-within { color: var(--pink); }
 .btn, .btn[data-reveal].in, .socials a { transition: translate .3s var(--out), scale .15s, color .2s, background-color .2s, border-color .2s, opacity .55s, transform .55s var(--out); }
-.bi, .zoom, .facts dd, .stats strong, .skills .tech, .timeline :is(time, h4, p), .timeline li::before, .org-roles :is(strong, span), .rail-btns button { transition: translate .35s var(--out), scale .35s var(--out), rotate .35s var(--out), color .2s, opacity .2s, background-color .2s; }
+.bi, .zoom, .facts dd, .stats strong, .skills .tech, .timeline :is(time, h4, p), .timeline li::before, .org-roles :is(strong, span) { transition: translate .35s var(--out), scale .35s var(--out), rotate .35s var(--out), color .2s, opacity .2s, background-color .2s; }
 .timeline time { display: inline-block; }
 .proj h3, .cert h3, .skills h4 { transition: color .2s; }
 .proj-img, .cert img { transition: transform .25s ease-out; }
-.rail { padding-top: 16px; margin-top: -12px; }
 h1 .word { display: inline-block; white-space: nowrap; }
 h1 .word b { display: inline-block; font-weight: inherit; transition: translate .6s var(--out), color .6s; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -337,7 +328,7 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     /* each kind of content arrives in its own way */
     .js .portrait[data-reveal]:not(.in) { transform: translateX(-32px); }
     .js .proj[data-reveal]:not(.in) { transform: translateY(28px) scale(.96); }
-    .js .cert[data-reveal]:not(.in) { transform: translateX(36px); }
+    .js .cert[data-reveal]:not(.in) { transform: translateY(28px) scale(.94); }
     .js .timeline li[data-reveal]:not(.in) { transform: translateX(-20px); }
     /* Projects page: picture and text slide in from opposite sides */
     .js .proj-list .proj[data-reveal] { opacity: 1; transform: none; }
@@ -394,11 +385,15 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .portrait { max-width: 340px; }
     .skills li { padding-block: 16px; }
     .org-roles { border-left: 0; border-top: 1px solid var(--line); padding-block: 10px; }
-    .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proj-grid, .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
     .proj-grid, .form, .proj-list .proj { grid-template-columns: minmax(0, 1fr); }
     .proj-list .proj { padding-block: 28px; }
+    .cert-grid { gap: 28px 14px; }
+    .cert img { margin-bottom: 10px; }
+    .cert h3 { font-size: .98rem; }
+    .cert p { font-size: .9rem; }
     .skills li { grid-template-columns: minmax(0, 1fr); }
     .stats > div { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 14px; }
     .stats span { font-size: .92rem; line-height: 1.35; }
