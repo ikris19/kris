@@ -65,33 +65,70 @@
     const top = $('#top'), menuBtn = $('#menuBtn'), nav = $('#nav'), links = $$('#nav a');
     new IntersectionObserver(e => top.classList.toggle('stuck', !e[0].isIntersecting)).observe($('#sentinel'));
 
-    // one underline slides to the link being pointed at, then back to the current one
+    // one link is current at a time; one underline slides to it, or to the link being pointed at
     const bar = document.createElement('span');
     bar.className = 'nav-bar';
     nav.append(bar);
-    const slideBar = a => {
-        const show = a && !a.classList.contains('nav-cta');
+    let current = links.find(l => l.classList.contains('on')) || null, aimed = null, shown = false;
+    const settle = () => {
+        const a = aimed || current, show = !!a && !a.classList.contains('nav-cta');
+        if (show) {
+            bar.style.transition = shown ? '' : 'opacity .25s';     // from nothing it fades in on the spot, without sliding there
+            bar.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`;
+        }
         bar.style.opacity = show ? 1 : 0;
-        if (show) bar.style.transform = `translateX(${a.offsetLeft}px) scaleX(${a.offsetWidth / 100})`;
+        shown = show;
     };
-    const settle = () => slideBar(links.find(l => l.classList.contains('on')));
+    const aim = a => { aimed = a && !a.classList.contains('nav-cta') ? a : null; settle(); };
     links.forEach(a => {
-        a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') slideBar(a); });
-        a.addEventListener('focus', () => { if (a.matches(':focus-visible')) slideBar(a); });
-        a.addEventListener('blur', settle);
+        a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') aim(a); });
+        a.addEventListener('focus', () => { if (a.matches(':focus-visible')) aim(a); });
+        a.addEventListener('blur', () => aim(null));
     });
-    nav.addEventListener('pointerleave', settle);
+    nav.addEventListener('pointerleave', () => aim(null));
     addEventListener('resize', settle);
     document.fonts?.ready.then(settle);     // link widths change when the font arrives
 
+    const setCurrent = a => {
+        if (a === current) return;
+        if (current) { current.classList.remove('on'); current.removeAttribute('aria-current'); }
+        current = a;
+        if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'true'); }
+        settle();
+    };
+
     // a section is "current" while it crosses a line 40% down the screen
-    const spy = new IntersectionObserver(entries => { entries.forEach(e => {
-        const a = links.find(l => l.hash === '#' + e.target.id);
-        if (!a) return;
-        a.classList.toggle('on', e.isIntersecting);
-        if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    }); settle(); }, { rootMargin: '-40% 0px -59% 0px' });
-    $$('main > section[id]').forEach(s => spy.observe(s));
+    const linkOf = s => links.find(l => l.hash === '#' + s.id);
+    const spied = $$('main > section[id]').filter(linkOf), crossing = new Set();
+    const pick = () => { const s = spied.filter(x => crossing.has(x)).pop(); setCurrent(s ? linkOf(s) : null); };
+    let trip = null, still = 0;     // the section the page is gliding to after a click
+    const spy = new IntersectionObserver(entries => {
+        entries.forEach(e => crossing[e.isIntersecting ? 'add' : 'delete'](e.target));
+        if (!trip) pick();
+    }, { rootMargin: '-40% 0px -59% 0px' });
+    spied.forEach(s => spy.observe(s));
+
+    // after a click the menu goes straight to that link, and ignores the sections the page passes on the way
+    const arrive = () => {
+        const r = trip.getBoundingClientRect();
+        trip = null;
+        if (r.bottom < 0 || r.top > innerHeight) pick();
+    };
+    const wait = ms => { clearTimeout(still); still = setTimeout(arrive, ms); };
+    if (spied.length) {
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href^="#"]'), to = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+            if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            trip = to;
+            aimed = null;
+            setCurrent(linkOf(to) || null);
+            settle();
+            wait(600);
+        });
+        addEventListener('scroll', () => { if (trip) wait(200); }, { passive: true });
+        // scrolling by hand takes over at once
+        ['wheel', 'touchmove'].forEach(t => addEventListener(t, () => { if (trip) { clearTimeout(still); trip = null; pick(); } }, { passive: true }));
+    }
 
     links.forEach((a, i) => a.style.setProperty('--m', i));
     const setMenu = open => {

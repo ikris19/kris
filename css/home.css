@@ -108,7 +108,7 @@ button { font: inherit; cursor: pointer; }
 .top.stuck::before { opacity: 1; }
 .brand { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
 .nav { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.1vw, 30px); }
-.nav a { position: relative; padding: 10px 0; font-size: .95rem; font-weight: 500; color: var(--soft); text-decoration: none; transition: color .2s, background-color .2s, border-color .2s; }
+.nav a { position: relative; padding: 10px 0; font-size: .95rem; font-weight: 500; color: var(--soft); text-decoration: none; transition: color .3s, background-color .3s, border-color .3s; }
 .nav a:hover, .nav a.on { color: var(--ink); }
 .nav .nav-cta { padding: 7px 18px; border: 1px solid var(--edge); border-radius: 10px; color: var(--ink); }
 .nav .nav-cta:hover { border-color: var(--pink); color: var(--pink); }
