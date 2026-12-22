@@ -44,7 +44,12 @@ button { font: inherit; cursor: pointer; }
 /* ── Section colours, taken from the lotus ──
    --here is the section's colour, --from the one above it, so each blends into the next.
    --raised is for panels and --bg for sunken parts inside that section. */
-.sec, .foot { background: radial-gradient(60rem 34rem at var(--glow-x, 100%) 30%, var(--glow, transparent), transparent 70%), linear-gradient(var(--from), var(--here) 260px); }
+/* from top to bottom: grain, a fade that hides the glow at both edges, the glow, the colour */
+.sec, .foot { background:
+    url(../assets/grain.png),
+    linear-gradient(var(--from), transparent min(320px, 48%), transparent max(calc(100% - 320px), 52%), var(--here)),
+    radial-gradient(60rem 34rem at var(--glow-x, 100%) 45%, var(--glow, transparent), transparent 70%),
+    var(--here); }
 #about         { --from: #1f1536; --here: #24142f; --raised: #311d3f; --bg: #1a0e23; --glow: rgb(242 123 189 / .13); }
 #projects      { --from: #24142f; --here: #151b3a; --raised: #212850; --bg: #0e1229; --glow: rgb(110 130 255 / .14); --glow-x: 0%; }
 #resume        { --from: #151b3a; --here: #0f2a27; --raised: #183a36; --bg: #091c1a; --glow: rgb(79 208 139 / .13); }
