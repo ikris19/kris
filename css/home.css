@@ -343,6 +343,29 @@ h1 span { display: block; }
     .filters [aria-pressed=false]:active, .nav a:active, .foot a:active { color: var(--ink); }
     .proj-img:active, .cert:active img { scale: .985; }
     .facts a { display: inline-block; padding-block: 12px; margin-block: -12px; }       /* easier to hit */
+    .hero, .page-head { touch-action: pan-y pinch-zoom; }       /* a sideways finger moves the flower */
+
+    /* The laptop's hover movements. js/home.js adds .lit to what is passing the middle
+       of the screen, and .tap for a moment to what the finger touches. */
+    .proj.lit .proj-img img { transform: scale(1.06); }
+    .cert.lit img { transform: translateY(-5px); }
+    .proj.lit :is(h2, h3), .cert.lit h3 { color: var(--pink); }
+    .stats .lit strong { color: var(--pink); translate: 0 -4px; }
+    .facts .lit dd { translate: 6px 0; }
+    .timeline .lit::before { scale: 1.35; background: var(--leaf); }
+    .timeline .lit :is(time, h4, p) { translate: 8px 0; }
+    .skills .lit h4 { color: var(--pink); }
+    .skills .lit .tech { translate: 8px 0; }
+    .org-roles .lit strong { translate: 10px 0; }
+    .org-roles .lit span { translate: -10px 0; }
+    .org-roles .lit::before { opacity: 1; transform: none; }
+    .socials .tap { color: var(--bg); translate: 0 -4px; }
+    .socials .tap::before { opacity: 1; transform: none; }
+    .foot-nav .tap::after { transform: none; }
+    .v-next.tap .bi { translate: 4px 0; }
+    .v-prev.tap .bi { translate: -4px 0; }
+    .v-close.tap .bi { rotate: 90deg; }
+    .gh.tap .bi { rotate: -12deg; scale: 1.2; }
 }
 /* parts the hovers above need */
 .foot-nav a::after { content: ''; position: absolute; inset: auto 0 -2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--out); }
@@ -406,6 +429,21 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
         :is(.brand, .foot-brand):hover .p2 { transform: rotate(14deg); }
         :is(.brand, .foot-brand):hover .p3 { transform: scale(1.1); fill: var(--pink); }
         .to-top:hover .bi { animation: rise .6s var(--out); }
+    }
+    /* the same movements on touch screens */
+    @media (hover: none), (pointer: coarse) {
+        .btn:is(.lit, .tap)::before { transform: translateX(240%); transition: transform .8s ease-out; }
+        .btn:is(.lit, .tap) .bi-download { animation: drop .5s var(--out); }
+        .btn:is(.lit, .tap) .bi-send { animation: send .5s var(--out); }
+        .portrait.lit img { transform: scale(1.04); }
+        .portrait img { transition: transform .7s var(--out); }
+        :is(.brand, .foot-brand).tap .p1 { transform: rotate(-14deg); }
+        :is(.brand, .foot-brand).tap .p2 { transform: rotate(14deg); }
+        :is(.brand, .foot-brand).tap .p3 { transform: scale(1.1); fill: var(--pink); }
+        .to-top:is(.lit, .tap) .bi { animation: rise .6s var(--out); }
+    }
+    @media (max-width: 860px) {
+        .js .brand, .js .menu-btn { animation: down .6s var(--out) backwards; }
     }
     @media (min-width: 861px) {
         .js .brand, .js .nav a { animation: down .6s var(--out) calc(var(--m, 0) * .05s) backwards; }

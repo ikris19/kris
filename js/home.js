@@ -64,6 +64,38 @@
     // iPhones only show press effects on pages that listen for touches
     document.addEventListener('touchstart', () => {}, { passive: true });
 
+    /* ── Phones and tablets: there is no pointer to hover with, so the same movements play
+       on what passes the middle of the screen (.lit) and on what a finger touches (.tap) ── */
+    const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (touch && !calm) {
+        const middle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('lit', e.isIntersecting)), { rootMargin: '-45% 0px -45% 0px' });
+        $$('.proj, .cert, .portrait, .stats > div, .facts > div, .timeline li, .skills li, .org-roles li, main .btn').forEach(el => middle.observe(el));
+
+        const timers = new WeakMap();
+        const off = (el, ms) => { clearTimeout(timers.get(el)); timers.set(el, setTimeout(() => el.classList.remove('tap'), ms)); };
+        document.addEventListener('pointerdown', e => {
+            if (e.pointerType === 'mouse') return;
+            const el = e.target.closest('.btn, .socials a, .foot-nav a, .brand, .foot-brand, .to-top, .gh, .viewer button');
+            if (el) { el.classList.add('tap'); off(el, 700); }
+
+            // pictures tilt toward the finger while it is down
+            const card = e.target.closest('.proj-img, .cert'), pic = card && (card.matches('.cert') ? card.querySelector('img') : card);
+            if (pic) {
+                const r = pic.getBoundingClientRect(), nx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)), ny = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+                pic.style.transform = `perspective(900px) translateY(-6px) rotateX(${(-ny * 7).toFixed(2)}deg) rotateY(${(nx * 7).toFixed(2)}deg)`;
+                const level = () => { ['pointerup', 'pointercancel'].forEach(t => removeEventListener(t, level)); setTimeout(() => { pic.style.transform = ''; }, 160); };
+                ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, level));
+            }
+
+            // a wave runs through the name, starting at the letter touched
+            const b = e.target.closest('h1.split b');
+            if (b) {
+                const all = $$('h1.split b'), from = all.indexOf(b);
+                all.forEach((x, i) => x.animate([{ translate: '0 0' }, { translate: '0 -.12em', color: '#f27bbd', offset: 0.35 }, { translate: '0 0' }], { duration: 620, delay: Math.abs(i - from) * 38, easing: 'ease-out' }));
+            }
+        }, { passive: true });
+    }
+
     /* ── Navigation ── */
     const top = $('#top'), menuBtn = $('#menuBtn'), nav = $('#nav'), links = $$('#nav a');
     new IntersectionObserver(e => top.classList.toggle('stuck', !e[0].isIntersecting)).observe($('#sentinel'));
@@ -162,7 +194,7 @@
             canvas.addEventListener('lotuslost', picture);
             new IntersectionObserver(e => { if (flower) flower.run(e[e.length - 1].isIntersecting); }).observe(canvas);
             if (!calm) bed.parentElement.addEventListener('pointermove', e => {
-                if (flower && e.pointerType === 'mouse') flower.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+                if (flower) flower.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
             }, { passive: true });
         };
         // the name and buttons are painted first, then the flower is prepared
@@ -237,7 +269,6 @@
                 }
             };
             hero.addEventListener('pointermove', e => {
-                if (e.pointerType !== 'mouse') return;
                 if (!box) measure();
                 tx = (e.clientX / innerWidth - 0.5) * 22; ty = (e.clientY / innerHeight - 0.5) * 14;
                 go();
@@ -247,6 +278,20 @@
             hero.addEventListener('pointerleave', () => { tx = ty = 0; if (box) go(); hero.classList.remove('near'); if (flower) { flower.near(false); flower.point(0, 0); } });
             hero.addEventListener('pointerdown', e => { if (!e.target.closest('a')) { measure(); if (over(e)) sparks(); } });
             addEventListener('resize', () => { box = null; });
+
+            // without a mouse to follow, the flower looks around by itself and lets go of sparks now and then
+            if (touch) {
+                const spots = [[-.8, -.3], [.5, .3], [.9, -.4], [-.3, .4], [0, 0]];
+                let turn = 0;
+                setInterval(() => {
+                    if (!seen || timer || document.hidden || !flower || hero.classList.contains('near')) return;
+                    const [a, b] = spots[turn % spots.length];
+                    tx = a * 11; ty = b * 7;
+                    go();
+                    flower.point(a, b);
+                    if (turn++ % 3 === 1) { measure(); sparks(); }
+                }, 2600);
+            }
         }
     }
 
@@ -335,7 +380,7 @@
                 running.forEach(a => a.cancel());
                 running = [];
                 arrange();
-                shown().filter(c => near(box(c))).forEach(c => play(c, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, fill: 'backwards' }));
+                shown().filter(c => near(box(c))).forEach((c, i) => play(c, [{ opacity: 0, transform: 'translateY(22px) scale(.95)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: Math.min(i, 6) * 45, fill: 'backwards' }));
                 return;
             }
 
