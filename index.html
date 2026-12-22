@@ -16,7 +16,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preload" as="image" href="assets/lotus.webp" fetchpriority="high">
-    <link href="css/home.css?v=20261222i" rel="stylesheet">
+    <link href="css/home.css?v=20261222j" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -31,10 +31,10 @@
         <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
         <nav class="nav" id="nav" aria-label="Main">
             <a href="#about">About</a>
-            <a href="#resume">Resume</a>
-            <a href="#organizations">Organizations</a>
             <a href="#projects">Projects</a>
+            <a href="#resume">Resume</a>
             <a href="#certificates">Certificates</a>
+            <a href="#organizations">Organizations</a>
             <a href="#contact" class="nav-cta">Contact</a>
         </nav>
     </header>
@@ -104,56 +104,6 @@
             <div data-reveal><strong data-count=".proj[data-tags*=software]">11</strong><span>software projects</span></div>
             <div data-reveal><strong data-count=".proj[data-tags*=hardware]">7</strong><span>hardware projects</span></div>
             <div data-reveal><strong data-count=".cert">16</strong><span>certificates</span></div>
-        </div>
-    </section>
-
-    <!-- ======= Resume ======= -->
-    <section id="resume" class="sec sec-raised">
-        <div class="wrap">
-            <div class="head">
-                <h2 data-reveal>Resume</h2>
-                <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn" data-reveal><i class="bi bi-download"></i> Download resume PDF</a>
-            </div>
-            <div class="resume">
-                <div>
-                    <h3 class="sub" data-reveal>Education</h3>
-                    <ol class="timeline" id="timeline">
-                        <li data-reveal><time>2023 – Present</time><h4>BS in Computer Engineering</h4><p>University of Bohol, Tagbilaran City</p></li>
-                        <li data-reveal><time>2017 – 2023</time><h4>Accountancy, Business &amp; Management</h4><p>Saint Vincent Institute, Maribojoc, Bohol</p></li>
-                    </ol>
-                    <h3 class="sub" data-reveal>Achievements</h3>
-                    <ol class="timeline">
-                        <li data-reveal><time>April 2025</time><h4>2nd place, Roboseum Hockeybot Competition</h4><p>TECHNOCRAFT 2025, competing against all year levels</p></li>
-                        <li data-reveal><time>November 2025</time><h4>Seminar speaker, Game On!</h4><p>Taught the basics of 2D and 3D game development</p></li>
-                    </ol>
-                </div>
-                <div>
-                    <h3 class="sub" data-reveal>Technical skills</h3>
-                    <ul class="skills">
-                        <li data-reveal><h4>Programming</h4><div><p class="tech">Java, Python, C / C++, MATLAB</p><p>Used in: Multilevel Preemptive Scheduler, Land Use Inventory, MATLAB Root Finder</p></div></li>
-                        <li data-reveal><h4>Web</h4><div><p class="tech">HTML, CSS, JavaScript, PHP</p><p>Used in: Web Application, Self-Introduction Webpage</p></div></li>
-                        <li data-reveal><h4>Embedded and IoT</h4><div><p class="tech">Arduino, ESP32, sensors, robotics</p><p>Used in: IoT Smart Fire Alarm, IoT Smart Car Park System, Sumobot</p></div></li>
-                        <li data-reveal><h4>Hardware design</h4><div><p class="tech">PCB design, digital logic</p><p>Used in: Traffic light PCB, 3-Bit to 16-Segment Decoder</p></div></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ======= Organizations ======= -->
-    <section id="organizations" class="sec">
-        <div class="wrap">
-            <div class="head"><h2 data-reveal>Organizations</h2></div>
-            <div class="org" data-reveal>
-                <div>
-                    <h3 class="org-name">COMPESA</h3>
-                    <p>Computer Engineering Students Association, University of Bohol</p>
-                </div>
-                <ol class="org-roles">
-                    <li><strong>Treasurer</strong><span>2025 – 2026</span></li>
-                    <li><strong>Auditor</strong><span>2024 – 2025</span></li>
-                </ol>
-            </div>
         </div>
     </section>
 
@@ -331,8 +281,41 @@
         </div>
     </section>
 
+    <!-- ======= Resume ======= -->
+    <section id="resume" class="sec">
+        <div class="wrap">
+            <div class="head">
+                <h2 data-reveal>Resume</h2>
+                <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn" data-reveal><i class="bi bi-download"></i> Download resume PDF</a>
+            </div>
+            <div class="resume">
+                <div>
+                    <h3 class="sub" data-reveal>Education</h3>
+                    <ol class="timeline" id="timeline">
+                        <li data-reveal><time>2023 – Present</time><h4>BS in Computer Engineering</h4><p>University of Bohol, Tagbilaran City</p></li>
+                        <li data-reveal><time>2017 – 2023</time><h4>Accountancy, Business &amp; Management</h4><p>Saint Vincent Institute, Maribojoc, Bohol</p></li>
+                    </ol>
+                    <h3 class="sub" data-reveal>Achievements</h3>
+                    <ol class="timeline">
+                        <li data-reveal><time>November 2025</time><h4>Seminar speaker, Game On!</h4><p>Taught the basics of 2D and 3D game development</p></li>
+                        <li data-reveal><time>April 2025</time><h4>2nd place, Roboseum Hockeybot Competition</h4><p>TECHNOCRAFT 2025, competing against all year levels</p></li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="sub" data-reveal>Technical skills</h3>
+                    <ul class="skills">
+                        <li data-reveal><h4>Embedded and IoT</h4><div><p class="tech">Arduino, ESP32, sensors, robotics</p><p>Used in: IoT Smart Fire Alarm, IoT Smart Car Park System, Sumobot</p></div></li>
+                        <li data-reveal><h4>Hardware design</h4><div><p class="tech">PCB design, digital logic</p><p>Used in: Traffic light PCB, 3-Bit to 16-Segment Decoder</p></div></li>
+                        <li data-reveal><h4>Programming</h4><div><p class="tech">Java, Python, C / C++, MATLAB</p><p>Used in: Multilevel Preemptive Scheduler, Land Use Inventory, MATLAB Root Finder</p></div></li>
+                        <li data-reveal><h4>Web</h4><div><p class="tech">HTML, CSS, JavaScript, PHP</p><p>Used in: Web Application, Self-Introduction Webpage</p></div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ======= Certificates ======= -->
-    <section id="certificates" class="sec">
+    <section id="certificates" class="sec sec-raised">
         <div class="wrap head">
             <h2 data-reveal>Certificates</h2>
         </div>
@@ -420,6 +403,23 @@
         </div>
     </section>
 
+    <!-- ======= Organizations ======= -->
+    <section id="organizations" class="sec">
+        <div class="wrap">
+            <div class="head"><h2 data-reveal>Organizations</h2></div>
+            <div class="org" data-reveal>
+                <div>
+                    <h3 class="org-name">COMPESA</h3>
+                    <p>Computer Engineering Students Association, University of Bohol</p>
+                </div>
+                <ol class="org-roles">
+                    <li><strong>Treasurer</strong><span>2025 – 2026</span></li>
+                    <li><strong>Auditor</strong><span>2024 – 2025</span></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
     <!-- ======= Contact ======= -->
     <section id="contact" class="sec sec-raised">
         <div class="wrap contact-grid">
@@ -462,10 +462,10 @@
                 </div>
                 <nav class="foot-nav" aria-label="Footer" data-reveal>
                     <a href="#about">About</a>
-                    <a href="#resume">Resume</a>
-                    <a href="#organizations">Organizations</a>
                     <a href="#projects">Projects</a>
+                    <a href="#resume">Resume</a>
                     <a href="#certificates">Certificates</a>
+                    <a href="#organizations">Organizations</a>
                     <a href="#contact">Contact</a>
                 </nav>
             </div>
@@ -484,7 +484,7 @@
         <button type="button" class="v-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </dialog>
 
-    <script src="js/home.js?v=20261222i"></script>
+    <script src="js/home.js?v=20261222j"></script>
 </body>
 
 </html>
