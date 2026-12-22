@@ -2,10 +2,10 @@
    The 3D lotus. No library: petals, stem and light are drawn by the
    graphics card, straight from the formulas below.
 
-   Lotus(canvas, { still }) returns { point, near, pulse, run }
+   await Lotus(canvas, { still }) gives { point, near, pulse, run }
    or null when the device can't draw it (a picture is used instead).
    ============================================================ */
-window.Lotus = (canvas, { still = false } = {}) => {
+window.Lotus = async (canvas, { still = false } = {}) => {
 
     /* ring by ring, from the heart outwards:
        petals, angle at the base, angle at the tip (0 = straight up), length, width */
@@ -168,12 +168,19 @@ window.Lotus = (canvas, { still = false } = {}) => {
             if (still && !gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
         }
         gl.linkProgram(p);
+        return p;
+    };
+    const check = p => {
         if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
         const u = {};
         for (const n of ['time', 'open', 'grow', 'wave', 'wide', 'dpr', 'turn']) u[n] = gl.getUniformLocation(p, n);
         return { p, u };
     };
-    const petals = program(PETAL_V, PETAL_F), solids = program(SOLID_V, SOLID_F), dots = program(DOT_V, DOT_F);
+    // start all three, and let the page carry on while the graphics card prepares them
+    const made = [[PETAL_V, PETAL_F], [SOLID_V, SOLID_F], [DOT_V, DOT_F]].map(s => program(...s));
+    const later = gl.getExtension('KHR_parallel_shader_compile');
+    for (let i = 0; later && i < 250 && !gl.isContextLost() && !made.every(p => gl.getProgramParameter(p, later.COMPLETION_STATUS_KHR)); i++) await new Promise(r => setTimeout(r, 16));
+    const [petals, solids, dots] = made.map(check);
     if (!petals || !solids || !dots) return null;
 
     /* ── Shapes ── */

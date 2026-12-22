@@ -116,15 +116,21 @@
             flower = null;
             canvas.replaceWith(Object.assign(new Image(), { src: 'assets/lotus-3d.webp', alt: '', className: 'bloom' }));
         };
-        flower = window.Lotus ? Lotus(canvas, { still: calm }) : null;
-        if (!flower) picture();
-        else {
+        const plant = async () => {
+            flower = window.Lotus ? await Lotus(canvas, { still: calm }).catch(() => null) : null;
+            if (!flower) return picture();
             canvas.addEventListener('lotuslost', picture);
             new IntersectionObserver(e => { if (flower) flower.run(e[e.length - 1].isIntersecting); }).observe(canvas);
             if (!calm) bed.parentElement.addEventListener('pointermove', e => {
                 if (flower && e.pointerType === 'mouse') flower.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
             }, { passive: true });
-        }
+        };
+        // the name and buttons are painted first, then the flower is prepared
+        const code = $('script[src*="js/lotus"]');
+        const start = () => requestAnimationFrame(() => setTimeout(plant));
+        if (window.Lotus) start();
+        else if (code.dataset.failed) picture();
+        else { code.addEventListener('load', start); code.addEventListener('error', picture); }
     }
 
     if ($('#hero')) {
@@ -335,7 +341,7 @@
     const queue = [];
     let busy = false;
     const loadNext = () => {
-        if (busy || !queue.length) return;
+        if (busy || !queue.length || (document.readyState !== 'complete' && !viewer.open)) return;
         busy = true;
         fetchPic(queue.shift(), 'low').decode().catch(() => {}).then(() => { busy = false; loadNext(); });
     };
@@ -343,6 +349,7 @@
     if (!navigator.connection?.saveData) {
         const ahead = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach(e => { ahead.unobserve(e.target); queue.push(e.target); loadNext(); }));
         galleryLinks.forEach(a => ahead.observe(a));
+        addEventListener('load', loadNext);
     }
     const show = (i, dir = 0) => {
         at = (i + set.length) % set.length;

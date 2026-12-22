@@ -6,6 +6,33 @@
    while scrolling, only animates transform or opacity. Those run on
    the graphics card, so scrolling stays smooth.
    ============================================================ */
+/* ── Fonts, served from this site. Icons: Bootstrap Icons 1.11.3 (MIT), only the ones in use;
+   to use another icon, its shape must be added to icons.woff2 first ── */
+@font-face { font-family: 'Instrument Sans'; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/instrument-sans.woff2') format('woff2'); }
+@font-face { font-family: 'bootstrap-icons'; font-display: block; src: url('../assets/fonts/icons.woff2?v=2') format('woff2'); }
+.bi::before { display: inline-block; font: normal 400 1em/1 bootstrap-icons; vertical-align: -.125em; text-transform: none; letter-spacing: normal; -webkit-font-smoothing: antialiased; }
+.bi-arrow-left::before { content: "\f12f"; }
+.bi-arrow-right::before { content: "\f138"; }
+.bi-arrow-up::before { content: "\f148"; }
+.bi-arrow-up-short::before { content: "\f145"; }
+.bi-arrows-angle-expand::before { content: "\f14a"; }
+.bi-award-fill::before { content: "\f153"; }
+.bi-code-slash::before { content: "\f2c6"; }
+.bi-download::before { content: "\f30a"; }
+.bi-envelope-fill::before { content: "\f32c"; }
+.bi-facebook::before { content: "\f344"; }
+.bi-geo-alt-fill::before { content: "\f3e7"; }
+.bi-github::before { content: "\f3ed"; }
+.bi-grid-3x3-gap-fill::before { content: "\f3f8"; }
+.bi-instagram::before { content: "\f437"; }
+.bi-linkedin::before { content: "\f472"; }
+.bi-list::before { content: "\f479"; }
+.bi-mortarboard-fill::before { content: "\f6fd"; }
+.bi-person-lines-fill::before { content: "\f4db"; }
+.bi-phone-fill::before { content: "\f4e2"; }
+.bi-send::before { content: "\f6c0"; }
+.bi-x-lg::before { content: "\f659"; }
+
 :root {
     color-scheme: dark;
     --bg: #12121a;          /* same tone as the lotus artwork, so it blends in */
