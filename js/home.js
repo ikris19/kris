@@ -21,6 +21,7 @@
         countUp.unobserve(el);
         const end = +el.textContent, t0 = performance.now();
         const step = now => {
+            if (!el.dataset.count) return;      // a filter has set the number meanwhile
             const p = Math.min(1, (now - t0) / 900), n = Math.round(end * (1 - (1 - p) ** 3));
             if (+el.textContent !== n) el.textContent = n;
             if (p < 1) requestAnimationFrame(step);
@@ -192,11 +193,13 @@
     }
 
     /* ── Project filter: cards slide to their new places ── */
-    const cards = $$('.proj'), filters = $$('.filters button'), count = $('#projCount');
+    const cards = $$('.proj'), filters = $$('.filters button'), count = $('#projCount'), total = $('#projTotal');
     let tag = '';
     const arrange = () => {
         cards.forEach(c => { c.hidden = !c.dataset.tags.includes(tag); });
-        if (count) count.textContent = cards.filter(c => !c.hidden).length + ' projects';
+        const n = cards.filter(c => !c.hidden).length;
+        if (count) count.textContent = n + ' projects';
+        if (total) { total.removeAttribute('data-count'); total.textContent = n; }
     };
     const rearrange = () => {
         const box = c => c.getBoundingClientRect();

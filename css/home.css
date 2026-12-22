@@ -31,6 +31,7 @@ ol, ul { list-style: none; }
 h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
+.total { margin-left: .15em; font-size: .55em; font-weight: 500; letter-spacing: 0; color: var(--leaf); font-variant-numeric: tabular-nums; }
 button { font: inherit; cursor: pointer; }
 .bi { display: inline-block; min-width: 1em; line-height: 1; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
