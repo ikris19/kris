@@ -91,4 +91,14 @@
         }
     });
 
+    /* ── Contact form: until a Formspree ID is set, hand over to the email app ── */
+    const form = $(".con-form");
+    if (form) form.addEventListener("submit", e => {
+        if (!form.action.includes("your-form-id")) return;
+        e.preventDefault();
+        const f = new FormData(form);
+        const body = `${f.get("message")}\n\n${f.get("name")}\n${f.get("email")}`;
+        location.href = "mailto:kjbigang@universityofbohol.edu.ph?subject=" + encodeURIComponent(f.get("subject")) + "&body=" + encodeURIComponent(body);
+    });
+
 })();
