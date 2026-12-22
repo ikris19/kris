@@ -1570,3 +1570,11 @@ img {
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ── Phones and tablets ── */
+@media (max-width: 991px) {
+    .row.g-5 { --bs-gutter-x: 1.5rem; }
+    input, textarea, select { font-size: 16px !important; }   /* stops iPhones zooming in on the form */
+}
+.subpage-topnav a { display: inline-flex; align-items: center; min-height: 44px; }
+.stn-accent { white-space: pre; }

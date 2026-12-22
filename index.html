@@ -16,7 +16,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preload" as="image" href="assets/lotus.webp" fetchpriority="high">
-    <link href="css/home.css?v=20261222d" rel="stylesheet">
+    <link href="css/home.css?v=20261222f" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -66,13 +66,12 @@
         </div>
 
         <div class="wrap hero-text">
-            <p class="hello">Hello, I'm</p>
             <h1><span>Kristine Joy </span><span>Igang</span></h1>
             <p class="role">Computer Engineering student at the University of Bohol</p>
-            <p class="pitch">Hands-on with programming, embedded systems and software development.</p>
+            <p class="pitch">I build IoT devices, robots and the software that runs them.</p>
             <div class="actions">
                 <a href="#projects" class="btn">View my projects</a>
-                <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn btn-line"><i class="bi bi-download"></i> Resume</a>
+                <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn btn-line"><i class="bi bi-download"></i> Download resume</a>
             </div>
             <div class="socials">
                 <a href="https://www.facebook.com/kristinejoy.balazuelaigang?mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
@@ -113,7 +112,7 @@
         <div class="wrap">
             <div class="head">
                 <h2 data-reveal>Resume</h2>
-                <p data-reveal>An enthusiastic Computer Engineering student with hands-on experience in programming, embedded systems, and software development.</p>
+                <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn" data-reveal><i class="bi bi-download"></i> Download resume PDF</a>
             </div>
             <div class="resume">
                 <div>
@@ -121,42 +120,45 @@
                     <ol class="timeline" id="timeline">
                         <li data-reveal><time>2023 – Present</time><h4>BS in Computer Engineering</h4><p>University of Bohol, Tagbilaran City</p></li>
                         <li data-reveal><time>2017 – 2023</time><h4>Accountancy, Business &amp; Management</h4><p>Saint Vincent Institute, Maribojoc, Bohol</p></li>
-                        <li data-reveal><time>2011 – 2016</time><h4>Elementary Education</h4><p>Lincod Elementary School, Maribojoc, Bohol</p></li>
+                    </ol>
+                    <h3 class="sub" data-reveal>Achievements</h3>
+                    <ol class="timeline">
+                        <li data-reveal><time>April 2025</time><h4>2nd place, Roboseum Hockeybot Competition</h4><p>TECHNOCRAFT 2025, competing against all year levels</p></li>
+                        <li data-reveal><time>November 2025</time><h4>Seminar speaker, Game On!</h4><p>Taught the basics of 2D and 3D game development</p></li>
                     </ol>
                 </div>
                 <div>
                     <h3 class="sub" data-reveal>Technical skills</h3>
                     <ul class="skills">
-                        <li data-reveal style="--v:90%"><span>HTML / CSS</span><span>90%</span><i></i></li>
-                        <li data-reveal style="--v:90%"><span>Arduino / Embedded</span><span>90%</span><i></i></li>
-                        <li data-reveal style="--v:75%"><span>Python</span><span>75%</span><i></i></li>
-                        <li data-reveal style="--v:70%"><span>Java</span><span>70%</span><i></i></li>
-                        <li data-reveal style="--v:70%"><span>C / C++</span><span>70%</span><i></i></li>
-                        <li data-reveal style="--v:65%"><span>MATLAB</span><span>65%</span><i></i></li>
+                        <li data-reveal><h4>Programming</h4><div><p class="tech">Java, Python, C / C++, MATLAB</p><p>Used in: Multilevel Preemptive Scheduler, Land Use Inventory, MATLAB Root Finder</p></div></li>
+                        <li data-reveal><h4>Web</h4><div><p class="tech">HTML, CSS, JavaScript, PHP</p><p>Used in: Web Application, Self-Introduction Webpage</p></div></li>
+                        <li data-reveal><h4>Embedded and IoT</h4><div><p class="tech">Arduino, ESP32, sensors, robotics</p><p>Used in: IoT Smart Fire Alarm, IoT Smart Car Park System, Sumobot</p></div></li>
+                        <li data-reveal><h4>Hardware design</h4><div><p class="tech">PCB design, digital logic</p><p>Used in: Traffic light PCB, 3-Bit to 16-Segment Decoder</p></div></li>
                     </ul>
-                    <a href="RESUME - IGANG, KRISTINE JOY B..pdf" download class="btn" data-reveal><i class="bi bi-download"></i> Download resume PDF</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ======= Organizations ======= -->
-    <section id="organizations" class="org">
+    <section id="organizations" class="sec">
         <div class="wrap">
-            <h2 data-reveal>Organizations</h2>
-            <div>
-            <p class="org-name" data-reveal>COMPESA</p>
-            <p class="org-full" data-reveal>Computer Engineering Students Association</p>
-            <ol class="org-roles">
-                <li data-reveal><strong>Auditor</strong><span>2024 – 2025</span></li>
-                <li data-reveal><strong>Treasurer</strong><span>2025 – 2026</span></li>
-            </ol>
+            <div class="head"><h2 data-reveal>Organizations</h2></div>
+            <div class="org" data-reveal>
+                <div>
+                    <h3 class="org-name">COMPESA</h3>
+                    <p>Computer Engineering Students Association, University of Bohol</p>
+                </div>
+                <ol class="org-roles">
+                    <li><strong>Treasurer</strong><span>2025 – 2026</span></li>
+                    <li><strong>Auditor</strong><span>2024 – 2025</span></li>
+                </ol>
             </div>
         </div>
     </section>
 
     <!-- ======= Projects ======= -->
-    <section id="projects" class="sec">
+    <section id="projects" class="sec sec-raised">
         <div class="wrap">
             <div class="head">
                 <h2 data-reveal>Projects</h2>
@@ -169,168 +171,168 @@
             </div>
             <div class="proj-grid" id="projGrid">
                 <article class="proj proj-wide" data-tags="hardware software web" data-reveal>
-                    <a href="assets/IOT-BASED SMART FIRE ALARM AND SUPRESSION SYSTEM WITH TELEGRAM NOTIFICATION.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Fire Alarm" data-description="Alarm and suppression system with Telegram notifications.">
-                        <img src="assets/thumbs/iot-based-smart-fire-alarm-and-supression-system.webp" alt="IoT Smart Fire Alarm, Hardware / Software" loading="lazy" decoding="async">
+                    <a href="assets/IOT-BASED SMART FIRE ALARM AND SUPRESSION SYSTEM WITH TELEGRAM NOTIFICATION.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Fire Alarm" data-description="Detects hazards with sensors and sends real-time alerts to Telegram.">
+                        <img src="assets/thumbs/iot-based-smart-fire-alarm-and-supression-system.webp" alt="IoT Smart Fire Alarm" style="object-position:50% 78%" loading="lazy" decoding="async">
                         <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                     </a>
                     <div class="proj-info">
-                        <div><h3>IoT Smart Fire Alarm</h3><p>Hardware / Software</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/c final.jpg" class="proj-img" data-gallery="projects" data-title="Land Use Inventory" data-description="C Programming">
-                        <img src="assets/thumbs/c-final.webp" alt="Land Use Inventory, C Programming" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Land Use Inventory</h3><p>C Programming</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="web" data-reveal>
-                    <a href="assets/Web Design.jpg" class="proj-img" data-gallery="projects" data-title="Self-Introduction Webpage" data-description="HTML / CSS">
-                        <img src="assets/thumbs/web-design.webp" alt="Self-Introduction Webpage, HTML / CSS" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Self-Introduction Webpage</h3><p>HTML / CSS</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/Java Application.jpg" class="proj-img" data-gallery="projects" data-title="Java Login Application" data-description="Java / Swing">
-                        <img src="assets/thumbs/java-application.webp" alt="Java Login Application, Java / Swing" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Java Login Application</h3><p>Java / Swing</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="web software" data-reveal>
-                    <a href="assets/midterm.png" class="proj-img" data-gallery="projects" data-title="Web Application" data-description="Java / HTML / CSS">
-                        <img src="assets/thumbs/midterm.webp" alt="Web Application, Java / HTML / CSS" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Web Application</h3><p>Java / HTML / CSS</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/python.jpg" class="proj-img" data-gallery="projects" data-title="Python Root Finder" data-description="Python">
-                        <img src="assets/thumbs/python.webp" alt="Python Root Finder, Python" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Python Root Finder</h3><p>Python</p></div>
-                        <a class="gh" href="https://github.com/ikris19/Python-Root-Finder" target="_blank" rel="noopener" aria-label="Python Root Finder on GitHub"><i class="bi bi-github"></i> Code</a>
+                        <div><h3>IoT Smart Fire Alarm</h3><p>Detects hazards with sensors and sends real-time alerts to Telegram.</p><p class="tech">IoT, sensors, Telegram</p></div>
                     </div>
                 </article>
                 <article class="proj" data-tags="hardware" data-reveal>
-                    <a href="assets/sumohockeybot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot / Hockeybot" data-description="Arduino / Robotics">
-                        <img src="assets/thumbs/sumohockeybot.webp" alt="Sumobot / Hockeybot, Arduino / Robotics" loading="lazy" decoding="async">
+                    <a href="assets/PCB Design.jpg" class="proj-img" data-gallery="projects" data-title="Traffic Light PCB" data-description="A dual-intersection traffic light prototype on a printed circuit board.">
+                        <img src="assets/thumbs/pcb-design.webp" alt="Traffic Light PCB" loading="lazy" decoding="async">
                         <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                     </a>
                     <div class="proj-info">
-                        <div><h3>Sumobot / Hockeybot</h3><p>Arduino / Robotics</p></div>
-                        <a class="gh" href="https://github.com/ikris19/Sumobot-Hockeybot-" target="_blank" rel="noopener" aria-label="Sumobot / Hockeybot on GitHub"><i class="bi bi-github"></i> Code</a>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/matlab.jpg" class="proj-img" data-gallery="projects" data-title="MATLAB Root Finder" data-description="MATLAB">
-                        <img src="assets/thumbs/matlab.webp" alt="MATLAB Root Finder, MATLAB" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>MATLAB Root Finder</h3><p>MATLAB</p></div>
-                        <a class="gh" href="https://github.com/ikris19/Matlab-" target="_blank" rel="noopener" aria-label="MATLAB Root Finder on GitHub"><i class="bi bi-github"></i> Code</a>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/system.png" class="proj-img" data-gallery="projects" data-title="Lab Management System" data-description="Full Stack">
-                        <img src="assets/thumbs/system.webp" alt="Lab Management System, Full Stack" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Lab Management System</h3><p>Full Stack</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="hardware" data-reveal>
-                    <a href="assets/PCB Design.jpg" class="proj-img" data-gallery="projects" data-title="PCB Design" data-description="Hardware">
-                        <img src="assets/thumbs/pcb-design.webp" alt="PCB Design, Hardware" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>PCB Design</h3><p>Hardware</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/Multilevel Preemptive Scheduler.jpg" class="proj-img" data-gallery="projects" data-title="Multilevel Preemptive Scheduler" data-description="Software">
-                        <img src="assets/thumbs/multilevel-preemptive-scheduler.webp" alt="Multilevel Preemptive Scheduler, Software" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Multilevel Preemptive Scheduler</h3><p>Software</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="hardware" data-reveal>
-                    <a href="assets/Sumobot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot" data-description="Hardware / Robotics">
-                        <img src="assets/thumbs/sumobot.webp" alt="Sumobot, Hardware / Robotics" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Sumobot</h3><p>Hardware / Robotics</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/Library Management System.jpg" class="proj-img" data-gallery="projects" data-title="Library Management System" data-description="Software">
-                        <img src="assets/thumbs/library-management-system.webp" alt="Library Management System, Software" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Library Management System</h3><p>Software</p></div>
-                    </div>
-                </article>
-                <article class="proj" data-tags="software" data-reveal>
-                    <a href="assets/Binary Tree Visualizer.jpg" class="proj-img" data-gallery="projects" data-title="Binary Tree Visualizer" data-description="Software">
-                        <img src="assets/thumbs/binary-tree-visualizer.webp" alt="Binary Tree Visualizer, Software" loading="lazy" decoding="async">
-                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
-                    </a>
-                    <div class="proj-info">
-                        <div><h3>Binary Tree Visualizer</h3><p>Software</p></div>
+                        <div><h3>Traffic Light PCB</h3><p>A dual-intersection traffic light prototype on a printed circuit board.</p><p class="tech">PCB design</p></div>
                     </div>
                 </article>
                 <article class="proj" data-tags="hardware software web" data-reveal>
-                    <a href="assets/iot based smart car park system.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Car Park System" data-description="Hardware / Software / Web">
-                        <img src="assets/thumbs/iot-based-smart-car-park-system.webp" alt="IoT Smart Car Park System, Hardware / Software / Web" loading="lazy" decoding="async">
+                    <a href="assets/iot based smart car park system.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Car Park System" data-description="Turns live sensor readings into automated car park management.">
+                        <img src="assets/thumbs/iot-based-smart-car-park-system.webp" alt="IoT Smart Car Park System" style="object-position:50% 60%" loading="lazy" decoding="async">
                         <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                     </a>
                     <div class="proj-info">
-                        <div><h3>IoT Smart Car Park System</h3><p>Hardware / Software / Web</p></div>
+                        <div><h3>IoT Smart Car Park System</h3><p>Turns live sensor readings into automated car park management.</p><p class="tech">ESP32, IoT, web</p></div>
                     </div>
                 </article>
                 <article class="proj" data-tags="hardware" data-reveal>
-                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER SEMIFINAL.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="Semi-Finals, Digital Logic">
-                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-semifinal.webp" alt="3-Bit to 16-Segment Decoder, Semi-Finals, Digital Logic" loading="lazy" decoding="async">
+                    <a href="assets/sumohockeybot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot and Hockeybot" data-description="One robot, two modes: autonomous sumo and remote-controlled hockey.">
+                        <img src="assets/thumbs/sumohockeybot.webp" alt="Sumobot and Hockeybot" style="object-position:50% 40%" loading="lazy" decoding="async">
                         <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                     </a>
                     <div class="proj-info">
-                        <div><h3>3-Bit to 16-Segment Decoder</h3><p>Semi-Finals, Digital Logic</p></div>
+                        <div><h3>Sumobot and Hockeybot</h3><p>One robot, two modes: autonomous sumo and remote-controlled hockey.</p><p class="tech">Arduino, Bluetooth</p></div>
+                        <a class="gh" href="https://github.com/ikris19/Sumobot-Hockeybot-" target="_blank" rel="noopener" aria-label="Sumobot and Hockeybot code on GitHub"><i class="bi bi-github"></i> Code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Multilevel Preemptive Scheduler.jpg" class="proj-img" data-gallery="projects" data-title="Multilevel Preemptive Scheduler" data-description="Simulates how high-priority processes interrupt lower-priority ones.">
+                        <img src="assets/thumbs/multilevel-preemptive-scheduler.webp" alt="Multilevel Preemptive Scheduler" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Multilevel Preemptive Scheduler</h3><p>Simulates how high-priority processes interrupt lower-priority ones.</p><p class="tech">Python</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/python.jpg" class="proj-img" data-gallery="projects" data-title="Python Root Finder" data-description="Finds equation roots with four methods and plots every step.">
+                        <img src="assets/thumbs/python.webp" alt="Python Root Finder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Python Root Finder</h3><p>Finds equation roots with four methods and plots every step.</p><p class="tech">Python</p></div>
+                        <a class="gh" href="https://github.com/ikris19/Python-Root-Finder" target="_blank" rel="noopener" aria-label="Python Root Finder code on GitHub"><i class="bi bi-github"></i> Code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/system.png" class="proj-img" data-gallery="projects" data-title="Laboratory Management System" data-description="Manages lab equipment for administrators, teachers and students.">
+                        <img src="assets/thumbs/system.webp" alt="Laboratory Management System" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Laboratory Management System</h3><p>Manages lab equipment for administrators, teachers and students.</p><p class="tech">Full stack</p></div>
                     </div>
                 </article>
                 <article class="proj" data-tags="hardware" data-reveal>
-                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER MIDTERM.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="Midterm, Digital Logic">
-                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-midterm.webp" alt="3-Bit to 16-Segment Decoder, Midterm, Digital Logic" loading="lazy" decoding="async">
+                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER SEMIFINAL.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="Logic circuit that shows letters on a 16-segment display.">
+                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-semifinal.webp" alt="3-Bit to 16-Segment Decoder" style="object-position:50% 20%" loading="lazy" decoding="async">
                         <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
                     </a>
                     <div class="proj-info">
-                        <div><h3>3-Bit to 16-Segment Decoder</h3><p>Midterm, Digital Logic</p></div>
+                        <div><h3>3-Bit to 16-Segment Decoder</h3><p>Logic circuit that shows letters on a 16-segment display.</p><p class="tech">Digital logic, semi-final build</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Binary Tree Visualizer.jpg" class="proj-img" data-gallery="projects" data-title="Binary Tree Visualizer" data-description="Displays binary trees, binary search trees and expression trees.">
+                        <img src="assets/thumbs/binary-tree-visualizer.webp" alt="Binary Tree Visualizer" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Binary Tree Visualizer</h3><p>Displays binary trees, binary search trees and expression trees.</p><p class="tech">Web</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/matlab.jpg" class="proj-img" data-gallery="projects" data-title="MATLAB Root Finder" data-description="Solves nonlinear equations and shows each iteration.">
+                        <img src="assets/thumbs/matlab.webp" alt="MATLAB Root Finder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>MATLAB Root Finder</h3><p>Solves nonlinear equations and shows each iteration.</p><p class="tech">MATLAB</p></div>
+                        <a class="gh" href="https://github.com/ikris19/Matlab-" target="_blank" rel="noopener" aria-label="MATLAB Root Finder code on GitHub"><i class="bi bi-github"></i> Code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="web software" data-reveal>
+                    <a href="assets/midterm.png" class="proj-img" data-gallery="projects" data-title="Web Application" data-description="A web front end with Java handling the data behind it.">
+                        <img src="assets/thumbs/midterm.webp" alt="Web Application" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Web Application</h3><p>A web front end with Java handling the data behind it.</p><p class="tech">Java, HTML, CSS</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/c final.jpg" class="proj-img" data-gallery="projects" data-title="Land Use Inventory" data-description="Stores land lots and calculates their area from coordinates.">
+                        <img src="assets/thumbs/c-final.webp" alt="Land Use Inventory" style="object-position:0 0" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Land Use Inventory</h3><p>Stores land lots and calculates their area from coordinates.</p><p class="tech">C</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Library Management System.jpg" class="proj-img" data-gallery="projects" data-title="Library Management System" data-description="A desktop dashboard for running a library.">
+                        <img src="assets/thumbs/library-management-system.webp" alt="Library Management System" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Library Management System</h3><p>A desktop dashboard for running a library.</p><p class="tech">Desktop software</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Java Application.jpg" class="proj-img" data-gallery="projects" data-title="Java Login Application" data-description="A desktop login screen with user authentication.">
+                        <img src="assets/thumbs/java-application.webp" alt="Java Login Application" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Java Login Application</h3><p>A desktop login screen with user authentication.</p><p class="tech">Java Swing</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="web" data-reveal>
+                    <a href="assets/Web Design.jpg" class="proj-img" data-gallery="projects" data-title="Self-Introduction Webpage" data-description="A personal page covering background, skills and interests.">
+                        <img src="assets/thumbs/web-design.webp" alt="Self-Introduction Webpage" style="object-position:0 0" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Self-Introduction Webpage</h3><p>A personal page covering background, skills and interests.</p><p class="tech">HTML, CSS</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/Sumobot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot" data-description="A robot built for sumobot matches.">
+                        <img src="assets/thumbs/sumobot.webp" alt="Sumobot" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>Sumobot</h3><p>A robot built for sumobot matches.</p><p class="tech">Robotics</p></div>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER MIDTERM.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="The first version of the letter display circuit.">
+                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-midterm.webp" alt="3-Bit to 16-Segment Decoder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <div><h3>3-Bit to 16-Segment Decoder</h3><p>The first version of the letter display circuit.</p><p class="tech">Digital logic, midterm build</p></div>
                     </div>
                 </article>
             </div>
-            <p class="more" data-reveal><a href="projects.html">Read about the projects in detail <i class="bi bi-arrow-right"></i></a></p>
+            <p class="more" data-reveal><button type="button" class="btn btn-line" id="moreBtn" hidden></button><a href="projects.html">Read about the projects in detail <i class="bi bi-arrow-right"></i></a></p>
         </div>
     </section>
 
     <!-- ======= Certificates ======= -->
-    <section id="certificates" class="sec sec-raised">
+    <section id="certificates" class="sec">
         <div class="wrap head">
             <h2 data-reveal>Certificates</h2>
             <div class="rail-btns">
@@ -339,98 +341,99 @@
             </div>
         </div>
         <div class="rail" id="rail" tabindex="0" role="group" aria-label="Certificates, scrolls sideways">
-                <a href="assets/Certificates/2nd place hockeybot.png" class="cert" data-gallery="certificates" data-reveal data-title="2nd Place Hockeybot" data-description="Awarded 2nd place in Hockeybot competition.">
-                    <img src="assets/thumbs/cert-2nd-place-hockeybot.webp" alt="2nd Place Hockeybot certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>2nd Place Hockeybot</h3>
-                    <p>Competition Achievement</p>
+                <a href="assets/Certificates/2nd place hockeybot.png" class="cert" data-gallery="certificates" data-reveal data-title="2nd Place, Hockeybot Competition" data-description="TECHNOCRAFT, April 2025">
+                    <img src="assets/thumbs/cert-2nd-place-hockeybot.webp" alt="Certificate: 2nd Place, Hockeybot Competition" loading="lazy" decoding="async" draggable="false">
+                    <h3>2nd Place, Hockeybot Competition</h3>
+                    <p>TECHNOCRAFT, April 2025</p>
                 </a>
-                <a href="assets/Certificates/AI and prompt Engineering in Educational Settings.png" class="cert" data-gallery="certificates" data-reveal data-title="AI &amp; Prompt Engineering" data-description="ICPEP Seminar on AI and Prompt Engineering.">
-                    <img src="assets/thumbs/cert-ai-and-prompt-engineering-in-educational-se.webp" alt="AI &amp; Prompt Engineering certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>AI &amp; Prompt Engineering</h3>
-                    <p>ICPEP Seminar</p>
+                <a href="assets/Certificates/Game Development.jpg" class="cert" data-gallery="certificates" data-reveal data-title="Speaker, Exploring the World of Game Development" data-description="Seminar, November 2025">
+                    <img src="assets/thumbs/cert-game-development.webp" alt="Certificate: Speaker, Exploring the World of Game Development" loading="lazy" decoding="async" draggable="false">
+                    <h3>Speaker, Exploring the World of Game Development</h3>
+                    <p>Seminar, November 2025</p>
                 </a>
-                <a href="assets/Certificates/AVR ASSEMBLY LANGUAGE.png" class="cert" data-gallery="certificates" data-reveal data-title="AVR Assembly Language" data-description="Certificate in AVR Assembly Language.">
-                    <img src="assets/thumbs/cert-avr-assembly-language.webp" alt="AVR Assembly Language certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>AVR Assembly Language</h3>
-                    <p>Technical Certificate</p>
+                <a href="assets/Certificates/Mathlab.png" class="cert" data-gallery="certificates" data-reveal data-title="MATLAB Onramp" data-description="MathWorks, February 2025">
+                    <img src="assets/thumbs/cert-mathlab.webp" alt="Certificate: MATLAB Onramp" loading="lazy" decoding="async" draggable="false">
+                    <h3>MATLAB Onramp</h3>
+                    <p>MathWorks, February 2025</p>
                 </a>
-                <a href="assets/Certificates/COMFESTA.jpg" class="cert" data-gallery="certificates" data-reveal data-title="COMPFESTA Hackathon" data-description="GATEFLOW Hackathon Participant.">
-                    <img src="assets/thumbs/cert-comfesta.webp" alt="COMPFESTA Hackathon certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>COMPFESTA Hackathon</h3>
-                    <p>GATEFLOW, Participant</p>
+                <a href="assets/Certificates/The_Power_of_Project_Management_Certificate_of_Participation.png" class="cert" data-gallery="certificates" data-reveal data-title="The Power of Project Management" data-description="University of Bohol, May 2025">
+                    <img src="assets/thumbs/cert-the-power-of-project-management-certificate.webp" alt="Certificate: The Power of Project Management" loading="lazy" decoding="async" draggable="false">
+                    <h3>The Power of Project Management</h3>
+                    <p>University of Bohol, May 2025</p>
                 </a>
-                <a href="assets/Certificates/CRYPTALK.png" class="cert" data-gallery="certificates" data-reveal data-title="CRYPTALK" data-description="Certificate in Cryptography Workshop.">
-                    <img src="assets/thumbs/cert-cryptalk.webp" alt="CRYPTALK certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>CRYPTALK</h3>
-                    <p>Cryptography Workshop</p>
+                <a href="assets/Certificates/HOCKEYBOT.png" class="cert" data-gallery="certificates" data-reveal data-title="Hockeybot Competition" data-description="TECHNOCRAFT, April 2025">
+                    <img src="assets/thumbs/cert-hockeybot.webp" alt="Certificate: Hockeybot Competition" loading="lazy" decoding="async" draggable="false">
+                    <h3>Hockeybot Competition</h3>
+                    <p>TECHNOCRAFT, April 2025</p>
                 </a>
-                <a href="assets/Certificates/HOCKEYBOT.png" class="cert" data-gallery="certificates" data-reveal data-title="Hockeybot Project" data-description="Certificate in Hockeybot Robotics.">
-                    <img src="assets/thumbs/cert-hockeybot.webp" alt="Hockeybot Project certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Hockeybot Project</h3>
-                    <p>Robotics Competition</p>
+                <a href="assets/Certificates/SUMOBOT.png" class="cert" data-gallery="certificates" data-reveal data-title="Sumobot Competition" data-description="TECHNOCRAFT, April 2025">
+                    <img src="assets/thumbs/cert-sumobot.webp" alt="Certificate: Sumobot Competition" loading="lazy" decoding="async" draggable="false">
+                    <h3>Sumobot Competition</h3>
+                    <p>TECHNOCRAFT, April 2025</p>
                 </a>
-                <a href="assets/Certificates/Hybrid AGV-drone using YOLOv8 and Arduino-Rasberry Pi for defect detection and structural health monitoring in built infrastracture.png" class="cert" data-gallery="certificates" data-reveal data-title="Hybrid AGV-drone Project" data-description="YOLOv8 &amp; Arduino Implementation.">
-                    <img src="assets/thumbs/cert-hybrid-agv-drone-using-yolov8-and-arduino-r.webp" alt="Hybrid AGV-drone Project certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Hybrid AGV-drone Project</h3>
-                    <p>YOLOv8 &amp; Arduino Implementation</p>
+                <a href="assets/Certificates/AI and prompt Engineering in Educational Settings.png" class="cert" data-gallery="certificates" data-reveal data-title="AI and Prompt Engineering in Educational Settings" data-description="ICpEP webinar, April 2025">
+                    <img src="assets/thumbs/cert-ai-and-prompt-engineering-in-educational-se.webp" alt="Certificate: AI and Prompt Engineering in Educational Settings" loading="lazy" decoding="async" draggable="false">
+                    <h3>AI and Prompt Engineering in Educational Settings</h3>
+                    <p>ICpEP webinar, April 2025</p>
                 </a>
-                <a href="assets/Certificates/Knowledge ans Skill Festival.png" class="cert" data-gallery="certificates" data-reveal data-title="Knowledge and Skill Festival" data-description="Knowledge and Skill Festival Participant.">
-                    <img src="assets/thumbs/cert-knowledge-ans-skill-festival.webp" alt="Knowledge and Skill Festival certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Knowledge and Skill Festival</h3>
-                    <p>Technical Festival</p>
+                <a href="assets/Certificates/Hybrid AGV-drone using YOLOv8 and Arduino-Rasberry Pi for defect detection and structural health monitoring in built infrastracture.png" class="cert" data-gallery="certificates" data-reveal data-title="Hybrid AGV-Drone with YOLOv8 and Arduino" data-description="ICpEP webinar, March 2025">
+                    <img src="assets/thumbs/cert-hybrid-agv-drone-using-yolov8-and-arduino-r.webp" alt="Certificate: Hybrid AGV-Drone with YOLOv8 and Arduino" loading="lazy" decoding="async" draggable="false">
+                    <h3>Hybrid AGV-Drone with YOLOv8 and Arduino</h3>
+                    <p>ICpEP webinar, March 2025</p>
                 </a>
-                <a href="assets/Certificates/Mathlab.png" class="cert" data-gallery="certificates" data-reveal data-title="MATLAB Certificate" data-description="Awarded a certificate for completing MATLAB course.">
-                    <img src="assets/thumbs/cert-mathlab.webp" alt="MATLAB Certificate certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>MATLAB Certificate</h3>
-                    <p>MathWorks Certification</p>
+                <a href="assets/Certificates/PCB.jpg" class="cert" data-gallery="certificates" data-reveal data-title="PCB Design Seminar Workshop" data-description="COMPESA, February 2025">
+                    <img src="assets/thumbs/cert-pcb.webp" alt="Certificate: PCB Design Seminar Workshop" loading="lazy" decoding="async" draggable="false">
+                    <h3>PCB Design Seminar Workshop</h3>
+                    <p>COMPESA, February 2025</p>
                 </a>
-                <a href="assets/Certificates/PCB.jpg" class="cert" data-gallery="certificates" data-reveal data-title="PCB Design Workshop" data-description="Community Impact Award.">
-                    <img src="assets/thumbs/cert-pcb.webp" alt="PCB Design Workshop certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>PCB Design Workshop</h3>
-                    <p>Community Impact Award</p>
+                <a href="assets/Certificates/COMFESTA.jpg" class="cert" data-gallery="certificates" data-reveal data-title="COMPFESTA Programmathon" data-description="University of Bohol, December 2024">
+                    <img src="assets/thumbs/cert-comfesta.webp" alt="Certificate: COMPFESTA Programmathon" loading="lazy" decoding="async" draggable="false">
+                    <h3>COMPFESTA Programmathon</h3>
+                    <p>University of Bohol, December 2024</p>
                 </a>
-                <a href="assets/Certificates/PORTFOLIO.png" class="cert" data-gallery="certificates" data-reveal data-title="Portfolio Development" data-description="COMPESA Workshop Certificate.">
-                    <img src="assets/thumbs/cert-portfolio.webp" alt="Portfolio Development certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Portfolio Development</h3>
-                    <p>COMPESA Workshop</p>
+                <a href="assets/Certificates/Knowledge ans Skill Festival.png" class="cert" data-gallery="certificates" data-reveal data-title="Knowledge and Skills Festival" data-description="University of Bohol, December 2024">
+                    <img src="assets/thumbs/cert-knowledge-ans-skill-festival.webp" alt="Certificate: Knowledge and Skills Festival" loading="lazy" decoding="async" draggable="false">
+                    <h3>Knowledge and Skills Festival</h3>
+                    <p>University of Bohol, December 2024</p>
                 </a>
-                <a href="assets/Certificates/PSITE Certificate.png" class="cert" data-gallery="certificates" data-reveal data-title="PSITE Certificate" data-description="Information Technology Education.">
-                    <img src="assets/thumbs/cert-psite-certificate.webp" alt="PSITE Certificate certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>PSITE Certificate</h3>
-                    <p>Information Technology Education</p>
+                <a href="assets/Certificates/AVR ASSEMBLY LANGUAGE.png" class="cert" data-gallery="certificates" data-reveal data-title="Getting Started with AVR Assembly Language" data-description="COMPESA, October 2024">
+                    <img src="assets/thumbs/cert-avr-assembly-language.webp" alt="Certificate: Getting Started with AVR Assembly Language" loading="lazy" decoding="async" draggable="false">
+                    <h3>Getting Started with AVR Assembly Language</h3>
+                    <p>COMPESA, October 2024</p>
                 </a>
-                <a href="assets/Certificates/SOFTWARE DEVELOPMENT.jpg" class="cert" data-gallery="certificates" data-reveal data-title="Software Development" data-description="Technical Training Certificate.">
-                    <img src="assets/thumbs/cert-software-development.webp" alt="Software Development certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Software Development</h3>
-                    <p>Technical Training</p>
+                <a href="assets/Certificates/SOFTWARE DEVELOPMENT.jpg" class="cert" data-gallery="certificates" data-reveal data-title="Enhancing Software Development Skillset" data-description="COMPESA, April 2024">
+                    <img src="assets/thumbs/cert-software-development.webp" alt="Certificate: Enhancing Software Development Skillset" loading="lazy" decoding="async" draggable="false">
+                    <h3>Enhancing Software Development Skillset</h3>
+                    <p>COMPESA, April 2024</p>
                 </a>
-                <a href="assets/Certificates/SUMOBOT.png" class="cert" data-gallery="certificates" data-reveal data-title="Sumobot Project" data-description="Certificate in Sumobot Robotics.">
-                    <img src="assets/thumbs/cert-sumobot.webp" alt="Sumobot Project certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Sumobot Project</h3>
-                    <p>Robotics Competition</p>
+                <a href="assets/Certificates/PSITE Certificate.png" class="cert" data-gallery="certificates" data-reveal data-title="Bohol ICT Student Congress" data-description="PSITE Central Visayas, April 2024">
+                    <img src="assets/thumbs/cert-psite-certificate.webp" alt="Certificate: Bohol ICT Student Congress" loading="lazy" decoding="async" draggable="false">
+                    <h3>Bohol ICT Student Congress</h3>
+                    <p>PSITE Central Visayas, April 2024</p>
                 </a>
-                <a href="assets/Certificates/The_Power_of_Project_Management_Certificate_of_Participation.png" class="cert" data-gallery="certificates" data-reveal data-title="Project Management" data-description="Certificate of Participation.">
-                    <img src="assets/thumbs/cert-the-power-of-project-management-certificate.webp" alt="Project Management certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Project Management</h3>
-                    <p>Certificate of Participation</p>
+                <a href="assets/Certificates/CRYPTALK.png" class="cert" data-gallery="certificates" data-reveal data-title="CrypTalk: Crypto and Web3" data-description="IMPACT, March 2024">
+                    <img src="assets/thumbs/cert-cryptalk.webp" alt="Certificate: CrypTalk: Crypto and Web3" loading="lazy" decoding="async" draggable="false">
+                    <h3>CrypTalk: Crypto and Web3</h3>
+                    <p>IMPACT, March 2024</p>
                 </a>
-                <a href="assets/Certificates/Game Development.jpg" class="cert" data-gallery="certificates" data-reveal data-title="Game Development" data-description="Seminar on 2D Game Development.">
-                    <img src="assets/thumbs/cert-game-development.webp" alt="Game Development certificate" loading="lazy" decoding="async" draggable="false">
-                    <h3>Game Development</h3>
-                    <p>Seminar Speaker</p>
+                <a href="assets/Certificates/PORTFOLIO.png" class="cert" data-gallery="certificates" data-reveal data-title="Portfolio Workshop" data-description="COMPESA, February 2024">
+                    <img src="assets/thumbs/cert-portfolio.webp" alt="Certificate: Portfolio Workshop" loading="lazy" decoding="async" draggable="false">
+                    <h3>Portfolio Workshop</h3>
+                    <p>COMPESA, February 2024</p>
                 </a>
         </div>
     </section>
 
     <!-- ======= Contact ======= -->
-    <section id="contact" class="sec contact">
+    <section id="contact" class="sec sec-raised">
         <div class="wrap contact-grid">
             <div>
                 <h2 data-reveal>Contact me</h2>
+                <p class="intro" data-reveal>Send a message with the form, or reach me directly by email or phone.</p>
                 <dl class="facts one" data-reveal>
                     <div><dt>Email</dt><dd><a href="mailto:kjbigang@universityofbohol.edu.ph">kjbigang@universityofbohol.edu.ph</a></dd></div>
-                    <div><dt>Phone</dt><dd><a href="tel:+639701534910">09701534910</a></dd></div>
-                    <div><dt>Address</dt><dd>San Vicente, Maribojoc, Bohol, Philippines</dd></div>
+                    <div><dt>Phone</dt><dd><a href="tel:+639701534910">0970 153 4910</a></dd></div>
+                    <div><dt>Location</dt><dd>San Vicente, Maribojoc, Bohol, Philippines</dd></div>
                 </dl>
                 <div class="socials" data-reveal>
                 <a href="https://www.facebook.com/kristinejoy.balazuelaigang?mibextid=ZbWKwL" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
@@ -454,7 +457,7 @@
     </main>
 
     <footer class="foot">
-        <div class="wrap"><p>&copy; 2026 Kristine Joy Igang. All rights reserved.</p><p>Designed by Kristine Igang</p><a href="#hero">Back to top <i class="bi bi-arrow-up"></i></a></div>
+        <div class="wrap"><p>&copy; 2026 Kristine Joy Igang. All rights reserved.</p><a href="#hero">Back to top <i class="bi bi-arrow-up"></i></a></div>
     </footer>
 
     <dialog class="viewer" id="viewer" aria-label="Image viewer">
@@ -465,7 +468,7 @@
         <button type="button" class="v-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
     </dialog>
 
-    <script src="js/home.js?v=20261222d"></script>
+    <script src="js/home.js?v=20261222f"></script>
 </body>
 
 </html>

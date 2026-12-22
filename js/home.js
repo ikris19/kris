@@ -171,12 +171,19 @@
     }
 
     /* ── Project filter: cards slide to their new places ── */
-    const cards = $$('.proj'), filters = $$('.filters button');
-    filters.forEach(btn => btn.addEventListener('click', () => {
-        filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    const cards = $$('.proj'), filters = $$('.filters button'), moreBtn = $('#moreBtn'), FIRST = 8;
+    let tag = '', all = false;
+    const arrange = () => {
+        const fits = cards.filter(c => c.dataset.tags.includes(tag));
+        cards.forEach(c => { c.hidden = !fits.includes(c) || (!all && !tag && fits.indexOf(c) >= FIRST); });
+        moreBtn.hidden = !!tag || all;
+    };
+    moreBtn.textContent = `Show all ${cards.length} projects`;
+    arrange();
+    const rearrange = () => {
         const box = c => c.getBoundingClientRect();
         const before = new Map(cards.filter(c => !c.hidden).map(c => [c, box(c)]));
-        cards.forEach(c => { c.hidden = !c.dataset.tags.includes(btn.dataset.filter); });
+        arrange();
         if (calm) return;
         // read every position first, then animate, so the browser lays the page out only once
         const moves = cards.filter(c => !c.hidden).map(c => [c, before.get(c), box(c)]);
@@ -185,7 +192,17 @@
             c.animate([a ? { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` } : { opacity: 0 }, { opacity: 1, transform: 'none' }],
                 { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
         });
+    };
+    filters.forEach(btn => btn.addEventListener('click', () => {
+        filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
+        tag = btn.dataset.filter;
+        rearrange();
     }));
+    moreBtn.addEventListener('click', () => {
+        all = true;
+        rearrange();
+        cards[FIRST].querySelector('a').focus({ preventScroll: true });   // the button is gone, so move on to the first new card
+    });
 
     /* ── Certificates: arrows, and drag with the mouse ── */
     const rail = $('#rail'), prev = $('#railPrev'), next = $('#railNext'), certs = $$('.cert');
@@ -227,7 +244,7 @@
     };
     document.addEventListener('click', e => {
         const a = e.target.closest('[data-gallery]');
-        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (!a || !viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         if (moved) { moved = false; return; }       // it was a drag, not a click
         set = $$(`[data-gallery="${a.dataset.gallery}"]`).filter(x => !x.closest('[hidden]'));
