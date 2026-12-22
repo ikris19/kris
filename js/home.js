@@ -217,37 +217,70 @@
         rearrange();
     }));
 
-    /* ── Image viewer ── */
-    const viewer = $('#viewer'), vImg = viewer.querySelector('img'), vTitle = viewer.querySelector('strong'), vText = viewer.querySelector('span');
+    /* ── Pop-up for projects and certificates ── */
+    const viewer = $('#viewer'), v = s => viewer.querySelector(s), stage = v('.v-stage'), vImg = v('img');
     let set = [], at = 0;
-    const show = i => {
+    const fact = (name, value) => {
+        const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = name; dd.textContent = value;
+        row.append(dt, dd);
+        return row;
+    };
+    const show = (i, dir = 0) => {
         at = (i + set.length) % set.length;
-        const a = set[at];
-        vImg.src = a.querySelector('img').src;      // the small version shows at once
-        const big = new Image();
-        big.onload = () => { if (set[at] === a) vImg.src = big.src; };
-        big.src = a.href;
-        vImg.alt = vTitle.textContent = a.dataset.title;
-        vText.textContent = a.dataset.description;
+        const a = set[at], card = a.closest('.proj'), code = card && card.querySelector('.gh');
+        v('h2').textContent = a.dataset.title;
+        v('.v-about').textContent = a.dataset.description;
+        v('.v-count').textContent = `${at + 1} of ${set.length}`;
+        v('.v-full').href = a.href;
+        v('.v-code').hidden = !code;
+        if (code) v('.v-code').href = code.href;
+        if (card) v('.v-facts').replaceChildren(fact('Technology', card.querySelector('.tech').textContent));
+        else {
+            const [from, date] = a.querySelector('p').textContent.split(', ');
+            v('.v-facts').replaceChildren(fact('Event or organizer', from), fact('Date', date));
+        }
+        v('.v-text').scrollTop = 0;
+
+        // the picture slides in once it is ready to draw, so it never flashes half loaded
+        const pic = new Image();
+        pic.src = a.href;
+        vImg.style.opacity = 0;
+        pic.decode().catch(() => {}).then(() => {
+            if (set[at] !== a || !viewer.open) return;
+            vImg.src = pic.src;
+            vImg.alt = a.dataset.title;
+            vImg.style.opacity = '';
+            if (!calm) vImg.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 36}px)` : 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            new Image().src = set[(at + 1) % set.length].href;      // have the next one ready
+        });
+        if (dir && !calm) v('.v-text').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
     };
     document.addEventListener('click', e => {
         const a = e.target.closest('[data-gallery]');
         if (!a || !viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         set = $$(`[data-gallery="${a.dataset.gallery}"]`).filter(x => !x.closest('[hidden]'));
-        show(set.indexOf(a));
         viewer.showModal();
         document.body.style.overflow = 'hidden';
+        show(set.indexOf(a));
     });
     viewer.addEventListener('click', e => {
-        if (e.target.closest('.v-prev')) show(at - 1);
-        else if (e.target.closest('.v-next')) show(at + 1);
-        else if (e.target !== vImg || e.target.closest('.v-close')) viewer.close();
+        if (e.target.closest('.v-prev')) show(at - 1, -1);
+        else if (e.target.closest('.v-next')) show(at + 1, 1);
+        else if (e.target === viewer || e.target.closest('.v-close')) viewer.close();
     });
     viewer.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') show(at - 1);
-        if (e.key === 'ArrowRight') show(at + 1);
+        if (e.key === 'ArrowLeft') show(at - 1, -1);
+        if (e.key === 'ArrowRight') show(at + 1, 1);
     });
+    // swipe the picture on phones and tablets
+    let sx = 0, sy = 0;
+    stage.addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : NaN; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
     viewer.addEventListener('close', () => { document.body.style.overflow = ''; vImg.removeAttribute('src'); });
 
     /* ── Contact form: until a Formspree ID is set, hand over to the email app ── */

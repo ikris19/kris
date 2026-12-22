@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; scrollbar-color: #4a4354 var(--bg); -webkit-text-size-adjust: 100%; }
+html { scrollbar-gutter: stable; scroll-behavior: smooth; scroll-padding-top: 64px; scrollbar-color: #4a4354 var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--font); overflow-x: hidden; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -212,17 +212,28 @@ h1 span { display: block; }
 .to-top span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; transition: background-color .2s, border-color .2s, color .2s; }
 .to-top:hover span { background: var(--pink); border-color: var(--pink); color: #2b0c1e; }
 
-/* ── Image viewer ── */
-.viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(11 11 17 / .96); color: var(--ink); }
-.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.viewer::backdrop { background: none; }
-.viewer img { width: 100%; height: 100%; padding: 68px clamp(16px, 7vw, 96px) 16px; object-fit: contain; }
-.viewer p { padding: 0 24px 26px; text-align: center; color: var(--soft); }
-.viewer strong { display: block; font-weight: 600; color: var(--ink); }
-.viewer button { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); color: var(--ink); }
-.viewer .v-close { top: 14px; right: 14px; }
-.viewer .v-prev { left: 14px; top: calc(50% - 23px); }
-.viewer .v-next { right: 14px; top: calc(50% - 23px); }
+/* ── Pop-up for projects and certificates ── */
+.viewer { width: min(1240px, 100% - 64px); max-width: none; height: min(760px, 100% - 64px); max-height: none; margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); color: var(--ink); overflow: hidden; }
+.viewer::backdrop { background: rgb(8 8 13 / .86); }
+.viewer [hidden] { display: none; }
+.v-box { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100%; }
+.v-stage { position: relative; min-height: 0; background: linear-gradient(160deg, #8b7892, #52425c); overflow: hidden; touch-action: pan-y pinch-zoom; }
+.v-stage img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 72px); max-height: calc(100% - 72px); padding: 10px; background: #fdfcfd; box-shadow: 0 18px 40px rgb(22 14 28 / .45); }
+.v-info { display: flex; flex-direction: column; min-height: 0; }
+.v-text { flex: 1; min-height: 0; padding: 72px 32px 24px; overflow-y: auto; }
+.viewer h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -.02em; }
+.v-about { margin-top: 14px; color: var(--soft); }
+.v-facts { margin-top: 24px; border-bottom: 1px solid var(--line); }
+.v-facts div { padding-block: 12px; border-top: 1px solid var(--line); }
+.v-facts dt { font-size: .9rem; color: var(--soft); }
+.v-facts dd { font-weight: 500; }
+.v-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.v-links .btn { min-height: 44px; padding: 0 16px; font-size: .95rem; }
+.v-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; border-top: 1px solid var(--line); }
+.v-count { font-size: .95rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.viewer button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); color: var(--ink); transition: background-color .2s, border-color .2s, color .2s; }
+.viewer button:hover { background: var(--pink); border-color: var(--pink); color: #2b0c1e; }
+.v-close { position: absolute; top: 14px; right: 14px; }
 
 /* ── Hover, only where there is a real pointer ──
    Everything here moves with transform, translate, scale or opacity,
@@ -299,7 +310,6 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .js [data-reveal].in { opacity: 1; transform: none; transition: opacity .55s ease var(--d, 0s), transform .55s var(--out) var(--d, 0s), background-color .2s, border-color .2s; }
     .js .timeline::before { transform: scaleY(0); }
     .js .timeline.in::before { transform: none; transition: transform 1.1s var(--out) .15s; }
-    .viewer[open] img { animation: fade .2s; }
 
     /* hover movements that play once */
     @media (hover: hover) and (pointer: fine) {
@@ -337,8 +347,8 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .js .proj-list :is(.proj-img, .proj-info) { opacity: 0; translate: -16px 0; }
     .js .proj-list .proj-info { translate: 16px 0; }
     .js .proj-list .in :is(.proj-img, .proj-info) { opacity: 1; translate: 0 0; transition: opacity .6s ease var(--d, 0s), translate .7s var(--out) var(--d, 0s), transform .25s ease-out; }
-    .viewer[open] { animation: fade .2s; }
-    .viewer[open] p { animation: up .35s var(--out); }
+    .viewer[open] { animation: pop .35s var(--out); }
+    .viewer[open]::backdrop { animation: fade .25s; }
     .open .nav a { animation: up .4s var(--out) calc(var(--m, 0) * .04s) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -350,6 +360,7 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 @keyframes down { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes petal-l { from { transform: rotate(38deg); } }
 @keyframes petal-r { from { transform: rotate(-38deg); } }
@@ -377,6 +388,16 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .nav a { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.35rem; font-weight: 500; color: var(--ink); }
     .nav .nav-cta, .nav .nav-cta.on { padding: 16px 0; border-width: 0 0 1px; border-color: var(--line); border-radius: 0; background: none; color: var(--ink); }
     .nav-bar { display: none; }
+    .viewer { width: 100%; height: 100%; border: 0; border-radius: 0; }
+    .v-box { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 52%) minmax(0, 1fr); }
+    .v-stage img { max-width: calc(100% - 32px); max-height: calc(100% - 48px); padding: 6px; }
+    .v-text { padding: 22px max(20px, 5vw) 20px; }
+    .viewer h2 { font-size: 1.35rem; }
+    .v-about { margin-top: 8px; }
+    .v-facts, .v-links { margin-top: 16px; }
+    .v-facts { display: flex; border-top: 1px solid var(--line); }
+    .v-facts div { flex: 1; border: 0; }
+    .v-nav { padding: 10px max(20px, 5vw) max(10px, env(safe-area-inset-bottom)); }
     .page-head { align-items: end; min-height: 0; padding-block: 316px 36px; }
     .page-lotus { left: 50%; top: 8px; bottom: auto; width: 620px; margin-left: -309px; }
 
@@ -402,8 +423,6 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .filters button { padding: 0 13px; }
     .btn { padding: 0 20px; }
     .facts { column-gap: 20px; }
-    .viewer .v-prev, .viewer .v-next { top: auto; bottom: 22px; }
-    .viewer p { padding-inline: 72px; }
 }
 @media (min-width: 861px) and (max-width: 1320px) {
     .role { max-width: 24ch; }
@@ -419,6 +438,9 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .pitch { max-width: 32ch; margin-top: 6px; }
     .actions { margin: 20px 0 8px; }
     .btn { padding-inline: 18px; }
+    .v-box { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(260px, 40%); }
+    .v-text { padding: 20px 72px 12px 20px; }
+    .v-nav { padding: 6px 20px; }
     .page-head { align-items: center; padding-block: 90px 32px; }
     .page-head .pitch { max-width: 34ch; }
     .page-lotus { left: 77%; top: auto; bottom: -4%; width: 560px; margin-left: -279px; }
