@@ -17,7 +17,48 @@
     $$('[data-reveal], .timeline').forEach(el => reveal.observe(el));
 
     /* ── Totals: count the real items on the page, so they stay correct ── */
-    $$('[data-count]').forEach(el => { el.textContent = $$(el.dataset.count).length; });
+    const countUp = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach(({ target: el }) => {
+        countUp.unobserve(el);
+        const end = +el.textContent, t0 = performance.now();
+        const step = now => {
+            const p = Math.min(1, (now - t0) / 900), n = Math.round(end * (1 - (1 - p) ** 3));
+            if (+el.textContent !== n) el.textContent = n;
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }));
+    $$('[data-count]').forEach(el => {
+        el.textContent = $$(el.dataset.count).length;
+        if (!calm) countUp.observe(el);
+    });
+
+    /* ── Name: letters rise in one by one, and lift under the pointer ── */
+    if (!calm) {
+        const h1 = $('h1'), name = h1.textContent.trim();
+        let l = 0;
+        h1.querySelectorAll('span').forEach(line => {
+            const words = line.textContent.trim().split(' ');
+            line.textContent = '';
+            line.setAttribute('aria-hidden', 'true');
+            words.forEach((w, i) => {
+                const word = document.createElement('span');
+                word.className = 'word';
+                word.style.display = 'inline-block';
+                for (const c of w) {
+                    const b = document.createElement('b');
+                    b.textContent = c;
+                    b.style.setProperty('--l', l++);
+                    word.append(b);
+                }
+                line.append(i ? ' ' : '', word);
+            });
+        });
+        const full = document.createElement('span');    // what screen readers and search engines read
+        full.className = 'sr';
+        full.textContent = name;
+        h1.prepend(full);
+        h1.classList.add('split');
+    }
 
     /* ── Navigation ── */
     const top = $('#top'), menuBtn = $('#menuBtn'), nav = $('#nav'), links = $$('#nav a');
@@ -32,6 +73,7 @@
     }), { rootMargin: '-40% 0px -59% 0px' });
     $$('main > section[id]').forEach(s => spy.observe(s));
 
+    links.forEach((a, i) => a.style.setProperty('--m', i));
     const setMenu = open => {
         top.classList.toggle('open', open);
         menuBtn.setAttribute('aria-expanded', open);
@@ -56,6 +98,77 @@
         clearTimeout(timer);
         timer = setTimeout(() => { timer = 0; rest(!seen); }, 180);
     }, { passive: true });
+
+    /* ── Lotus: leans toward the pointer, glows and lets go of sparks when touched ── */
+    const lotus = $('.lotus');
+    if (!calm) {
+        let box = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0;
+        const measure = () => {
+            const r = lotus.getBoundingClientRect();
+            box = { x: r.left + scrollX - x + r.width * 0.498, y: r.top + scrollY - y + r.height * 0.42, r: r.width * 0.19 };
+        };
+        const over = e => Math.hypot(e.pageX - box.x, e.pageY - box.y) < box.r;
+        const lean = () => {
+            x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+            const done = Math.abs(tx - x) + Math.abs(ty - y) < 0.1;
+            lotus.style.translate = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+            raf = done ? 0 : requestAnimationFrame(lean);   // stops by itself once it has settled
+        };
+        const go = () => { if (!raf) raf = requestAnimationFrame(lean); };
+        const sparks = () => {
+            const now = performance.now();
+            if (now - last < 700) return;
+            last = now;
+            for (let i = 0; i < 16; i++) {
+                const s = document.createElement('span');
+                s.className = 'spark';
+                const a = Math.PI * (1 + (i + Math.random()) / 16), d = box.r * (0.7 + Math.random() * 0.7);
+                lotus.append(s);
+                s.animate([
+                    { transform: 'scale(.4)', opacity: 0 },
+                    { opacity: 1, offset: 0.15 },
+                    { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(${0.5 + Math.random()})`, opacity: 0 }
+                ], { duration: 1100 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => s.remove();
+            }
+        };
+        hero.addEventListener('pointermove', e => {
+            if (e.pointerType !== 'mouse') return;
+            if (!box) measure();
+            tx = (e.clientX / innerWidth - 0.5) * 22; ty = (e.clientY / innerHeight - 0.5) * 14;
+            go();
+            const near = over(e);
+            if (near !== hero.classList.contains('near')) { hero.classList.toggle('near', near); if (near) sparks(); }
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => { tx = ty = 0; if (box) go(); hero.classList.remove('near'); });
+        hero.addEventListener('pointerdown', e => { if (!e.target.closest('a')) { measure(); if (over(e)) sparks(); } });
+        addEventListener('resize', () => { box = null; });
+    }
+
+    /* ── Project and certificate pictures tilt toward the pointer ── */
+    if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let pic = null, r = null, px = 0, py = 0, raf = 0;
+        const level = () => { if (pic) pic.style.transform = ''; pic = null; };
+        const tilt = () => {
+            raf = 0;
+            if (!pic) return;
+            const nx = Math.max(-1, Math.min(1, (px - r.x) / r.w * 2 - 1)), ny = Math.max(-1, Math.min(1, (py - r.y) / r.h * 2 - 1));
+            pic.style.transform = `perspective(900px) translateY(-6px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg)`;
+        };
+        [$('#projGrid'), $('#rail')].forEach(area => {
+            area.addEventListener('pointermove', e => {
+                const a = e.target.closest('.proj-img, .cert'), el = a && (a.matches('.cert') ? a.querySelector('img') : a);
+                if (el !== pic) {
+                    level();
+                    if (!el) return;
+                    const b = el.getBoundingClientRect();   // measured once per picture, not on every move
+                    pic = el; r = { x: b.left + scrollX, y: b.top + scrollY, w: b.width, h: b.height };
+                }
+                px = e.pageX; py = e.pageY;
+                if (pic && !raf) raf = requestAnimationFrame(tilt);
+            }, { passive: true });
+            area.addEventListener('pointerleave', level);
+        });
+    }
 
     /* ── Project filter: cards slide to their new places ── */
     const cards = $$('.proj'), filters = $$('.filters button');

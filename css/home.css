@@ -136,7 +136,7 @@ h1 span { display: block; }
 .proj[hidden] { display: none; }
 .proj-wide { grid-column: span 2; }
 .proj-img { position: relative; display: block; height: clamp(200px, 19vw, 250px); border-radius: 12px; overflow: hidden; background: var(--raised); }
-.proj-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--out); }
+.proj-img img { backface-visibility: hidden; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--out); }
 .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .9rem; transition: opacity .2s; }
 .proj-info { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding-top: 14px; }
 .proj h3, .cert h3 { font-size: 1.08rem; line-height: 1.4; letter-spacing: -.005em; }
@@ -184,18 +184,69 @@ h1 span { display: block; }
 .viewer .v-prev { left: 14px; top: calc(50% - 23px); }
 .viewer .v-next { right: 14px; top: calc(50% - 23px); }
 
-/* ── Hover, only where there is a real pointer ── */
+/* ── Hover, only where there is a real pointer ──
+   Everything here moves with transform, translate, scale or opacity,
+   and only the one thing under the pointer moves. */
 @media (hover: hover) and (pointer: fine) {
-    .proj-img:hover img { transform: scale(1.03); }
-    .zoom { opacity: 0; }
-    .proj-img:hover .zoom, .proj-img:focus-visible .zoom { opacity: 1; }
     .rail { cursor: grab; }
+    .zoom { opacity: 0; scale: .6; }
+    .proj-img:is(:hover, :focus-visible) .zoom { opacity: 1; scale: 1; }
+    .proj-img:is(:hover, :focus-visible) img { transform: scale(1.06); }
+    .proj:hover h3, .cert:hover h3 { color: var(--pink); }
+    .nav a:hover::after, .brand:hover::after, .more a:hover::after, .foot a:hover::after { transform: none; }
+    .btn:hover { translate: 0 -3px; }
+    .btn:active { translate: 0 0; scale: .97; }
+    .socials a:hover { color: var(--bg); translate: 0 -4px; }
+    .socials a:hover::before { opacity: 1; transform: none; }
+    .stats div:hover strong { color: var(--pink); translate: 0 -6px; }
+    .facts div:hover dd { translate: 6px 0; }
+    .timeline li:hover::before { scale: 1.35; background: var(--leaf); }
+    .timeline li:hover :is(time, h4, p) { translate: 8px 0; }
+    .skills li:hover span + span { color: var(--pink); }
+    .org-roles li:hover strong { translate: 10px 0; }
+    .org-roles li:hover span { translate: -10px 0; }
+    .org-roles li:hover::before { opacity: 1; transform: none; }
+    .filters button:hover::before { opacity: 1; transform: none; }
+    .rail-btns button:hover:not(:disabled) { translate: 0 -2px; }
+    #railNext:hover:not(:disabled) .bi, .v-next:hover .bi { translate: 4px 0; }
+    #railPrev:hover:not(:disabled) .bi, .v-prev:hover .bi { translate: -4px 0; }
+    .v-close:hover .bi { rotate: 90deg; }
+    .gh:hover .bi { rotate: -12deg; scale: 1.2; }
+    .foot a:hover .bi { translate: 0 -4px; }
+    .form :is(input, textarea):hover { border-color: var(--ink); }
 }
+/* parts the hovers above need */
+.brand::after, .more a::after, .foot a::after { content: ''; position: absolute; inset: auto 0 -2px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--out); }
+.more a, .foot a { position: relative; }
+.more a:hover { text-decoration: none; }
+.btn { position: relative; overflow: hidden; }
+.btn::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .5), transparent); transform: translateX(-110%); }
+.btn-line::before { background: linear-gradient(100deg, transparent, rgb(255 255 255 / .16), transparent); }
+.socials a, .filters button, .org-roles li { position: relative; isolation: isolate; }
+.socials a::before, .filters button::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 10px; background: var(--pink); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .35s var(--out); }
+.filters button::before { background: rgb(255 255 255 / .07); }
+.org-roles li::before { content: ''; position: absolute; inset: 0 -14px; z-index: -1; border-radius: 10px; background: rgb(255 255 255 / .06); opacity: 0; transform: scaleX(.94); transition: opacity .2s, transform .35s var(--out); }
+.portrait { border-radius: 16px; overflow: hidden; }
+.form label:focus-within { color: var(--pink); }
+.btn, .btn[data-reveal].in, .socials a { transition: translate .3s var(--out), scale .15s, color .2s, background-color .2s, border-color .2s, opacity .55s, transform .55s var(--out); }
+.bi, .zoom, .facts dd, .stats strong, .timeline :is(time, h4, p), .timeline li::before, .org-roles :is(strong, span), .rail-btns button { transition: translate .35s var(--out), scale .35s var(--out), rotate .35s var(--out), color .2s, opacity .2s, background-color .2s; }
+.timeline time { display: inline-block; }
+.proj h3, .cert h3, .skills span { transition: color .2s; }
+.proj-img, .cert img { transition: transform .25s ease-out; }
+.rail { padding-top: 16px; margin-top: -12px; }
+h1 .word { display: inline-block; white-space: nowrap; }
+h1 .word b { display: inline-block; font-weight: inherit; transition: translate .6s var(--out), color .6s; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.spark { position: absolute; left: 49.8%; top: 48%; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); pointer-events: none; }
+.lotus > img, .glow { transition: scale .8s var(--out); }
+.lotus > img { transform-origin: 49.8% 94%; }
+.near .lotus > img { scale: 1.025; }
+.near .glow { scale: 1.3; }
 
 /* ── Motion (skipped for people who ask for less) ── */
 @media (prefers-reduced-motion: no-preference) {
     /* once, on load */
-    .js .lotus > img { animation: bloom 1.6s var(--out) both; transform-origin: 49.8% 62%; }
+    .js .lotus > img { animation: bloom 1.6s var(--out) both; }
     .js .trace { stroke-dasharray: 1; animation: draw 1.4s ease-in-out calc(.7s + var(--i) * .08s) both; }
     .js .pad { animation: fade .4s calc(1.9s + var(--i) * .08s) both; }
     .js :is(.hello, h1, .role, .pitch, .actions, .hero .socials) { animation: up .7s var(--out) calc(.1s + var(--n, 0) * .07s) both; }
@@ -214,6 +265,29 @@ h1 span { display: block; }
     .js .timeline::before { transform: scaleY(0); }
     .js .timeline.in::before { transform: none; transition: transform 1.1s var(--out) .15s; }
     .viewer[open] img { animation: fade .2s; }
+
+    /* hover movements that play once */
+    @media (hover: hover) and (pointer: fine) {
+        .btn:hover::before { transform: translateX(240%); transition: transform .7s ease-out; }
+        .btn:hover .bi-download { animation: drop .5s var(--out); }
+        .btn:hover .bi-send { animation: send .5s var(--out); }
+        .portrait:hover img { transform: scale(1.04); }
+        .portrait img { transition: transform .7s var(--out); }
+        .skills li:hover i::before { animation: refill .8s var(--out); }
+        h1 .word b:hover { translate: 0 -.09em; color: var(--pink); transition-duration: .12s; }
+    }
+    .js h1.split { animation: none; }
+    .js h1.split b { animation: letter .7s var(--out) calc(.15s + var(--l) * .03s) backwards; }
+
+    /* each kind of content arrives in its own way */
+    .js .portrait[data-reveal]:not(.in) { transform: translateX(-32px); }
+    .js .proj[data-reveal]:not(.in) { transform: translateY(28px) scale(.96); }
+    .js .cert[data-reveal]:not(.in) { transform: translateX(36px); }
+    .js .timeline li[data-reveal]:not(.in) { transform: translateX(-20px); }
+    .js .org-roles li[data-reveal]:not(.in) { transform: translateX(28px); }
+    .viewer[open] { animation: fade .2s; }
+    .viewer[open] p { animation: up .35s var(--out); }
+    .open .nav a { animation: up .4s var(--out) calc(var(--m, 0) * .04s) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -224,6 +298,10 @@ h1 span { display: block; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes letter { from { opacity: 0; transform: translateY(.35em); } }
+@keyframes drop { 40% { translate: 0 5px; } }
+@keyframes send { 40% { translate: 5px -5px; } }
+@keyframes refill { from { transform: scaleX(.15); } }
 @keyframes breathe { from { opacity: .25; } to { opacity: .9; } }
 @keyframes signal {
     0% { opacity: 0; transform: translateX(var(--from)); }
