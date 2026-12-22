@@ -226,10 +226,35 @@
         row.append(dt, dd);
         return row;
     };
+    // each picture is fetched once, before it is needed: when its card is on screen or pointed at
+    const pics = new Map(), galleryLinks = $$('[data-gallery]');
+    const fetchPic = (a, priority = 'high') => {
+        if (!pics.has(a)) {
+            const p = new Image();
+            p.fetchPriority = priority;
+            p.decoding = 'async';
+            p.src = a.href.replace('/full/', '/view/');
+            pics.set(a, p);
+        }
+        return pics.get(a);
+    };
+    // pictures loaded ahead go one at a time, so they never slow down the one that was clicked
+    const queue = [];
+    let busy = false;
+    const loadNext = () => {
+        if (busy || !queue.length) return;
+        busy = true;
+        fetchPic(queue.shift(), 'low').decode().catch(() => {}).then(() => { busy = false; loadNext(); });
+    };
+    galleryLinks.forEach(a => ['pointerenter', 'touchstart', 'focus'].forEach(t => a.addEventListener(t, () => fetchPic(a), { passive: true, once: true })));
+    if (!navigator.connection?.saveData) {
+        const ahead = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach(e => { ahead.unobserve(e.target); queue.push(e.target); loadNext(); }));
+        galleryLinks.forEach(a => ahead.observe(a));
+    }
     const show = (i, dir = 0) => {
         at = (i + set.length) % set.length;
         const a = set[at], card = a.closest('.proj'), code = card && card.querySelector('.gh');
-        v('h2').textContent = a.dataset.title;
+        v('h2').textContent = a.dataset.title.replace(/-/g, '-\u2060');       // keep "16-Segment" on one line
         v('.v-about').textContent = a.dataset.description;
         v('.v-count').textContent = `${at + 1} of ${set.length}`;
         v('.v-full').href = a.href;
@@ -242,18 +267,18 @@
         }
         v('.v-text').scrollTop = 0;
 
-        // the picture slides in once it is ready to draw, so it never flashes half loaded
-        const pic = new Image();
-        pic.src = a.href;
-        vImg.style.opacity = 0;
-        pic.decode().catch(() => {}).then(() => {
-            if (set[at] !== a || !viewer.open) return;
-            vImg.src = pic.src;
-            vImg.alt = a.dataset.title;
-            vImg.style.opacity = '';
-            if (!calm) vImg.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 36}px)` : 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
-            new Image().src = set[(at + 1) % set.length].href;      // have the next one ready
-        });
+        // a soft preview stored in the page fills the frame at once; the sharp picture replaces it when ready
+        const pic = fetchPic(a), use = () => { if (set[at] === a && viewer.open) vImg.src = pic.src; };
+        vImg.alt = a.dataset.title;
+        if (pic.complete && pic.naturalWidth) use();
+        else {
+            const [w, h] = a.dataset.size.split(' ');
+            vImg.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><filter id="b"><feGaussianBlur stdDeviation="16"/></filter><image x="-40" y="-40" width="${+w + 80}" height="${+h + 80}" preserveAspectRatio="none" filter="url(#b)" href="data:image/webp;base64,${a.dataset.blur}"/></svg>`);
+            pic.decode().then(use, () => {});
+        }
+        if (!calm) vImg.animate([{ opacity: 0.3, transform: dir ? `translateX(${dir * 36}px)` : 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        queue.unshift(set[(at + 1) % set.length], set[(at - 1 + set.length) % set.length]);     // both neighbours come next
+        pic.decode().catch(() => {}).then(loadNext);
         if (dir && !calm) v('.v-text').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
     };
     document.addEventListener('click', e => {
