@@ -107,6 +107,26 @@
     });
     matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
 
+    /* ── The 3D lotus blooms on load, then moves gently while it is on screen ── */
+    const bed = $('.lotus, .page-lotus');
+    let flower = null;
+    if (bed) {
+        const canvas = $('canvas.bloom');
+        const picture = () => {      // for devices that can't draw it
+            flower = null;
+            canvas.replaceWith(Object.assign(new Image(), { src: 'assets/lotus-3d.webp', alt: '', className: 'bloom' }));
+        };
+        flower = window.Lotus ? Lotus(canvas, { still: calm }) : null;
+        if (!flower) picture();
+        else {
+            canvas.addEventListener('lotuslost', picture);
+            new IntersectionObserver(e => { if (flower) flower.run(e[e.length - 1].isIntersecting); }).observe(canvas);
+            if (!calm) bed.parentElement.addEventListener('pointermove', e => {
+                if (flower && e.pointerType === 'mouse') flower.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+            }, { passive: true });
+        }
+    }
+
     if ($('#hero')) {
         /* ── Hero glow and signals rest when off screen, and while the page is scrolling ── */
         const hero = $('#hero');
@@ -126,7 +146,7 @@
             let box = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0;
             const measure = () => {
                 const r = lotus.getBoundingClientRect();
-                box = { x: r.left + scrollX - x + r.width * 0.498, y: r.top + scrollY - y + r.height * 0.42, r: r.width * 0.19 };
+                box = { x: r.left + scrollX - x + r.width * 0.498, y: r.top + scrollY - y + r.height * 0.54, r: r.width * 0.18 };
             };
             const over = e => Math.hypot(e.pageX - box.x, e.pageY - box.y) < box.r;
             const lean = () => {
@@ -140,6 +160,7 @@
                 const now = performance.now();
                 if (now - last < 700) return;
                 last = now;
+                if (flower) flower.pulse();
                 for (let i = 0; i < 16; i++) {
                     const s = document.createElement('span');
                     s.className = 'spark';
@@ -158,9 +179,9 @@
                 tx = (e.clientX / innerWidth - 0.5) * 22; ty = (e.clientY / innerHeight - 0.5) * 14;
                 go();
                 const near = over(e);
-                if (near !== hero.classList.contains('near')) { hero.classList.toggle('near', near); if (near) sparks(); }
+                if (near !== hero.classList.contains('near')) { hero.classList.toggle('near', near); if (flower) flower.near(near); if (near) sparks(); }
             }, { passive: true });
-            hero.addEventListener('pointerleave', () => { tx = ty = 0; if (box) go(); hero.classList.remove('near'); });
+            hero.addEventListener('pointerleave', () => { tx = ty = 0; if (box) go(); hero.classList.remove('near'); if (flower) { flower.near(false); flower.point(0, 0); } });
             hero.addEventListener('pointerdown', e => { if (!e.target.closest('a')) { measure(); if (over(e)) sparks(); } });
             addEventListener('resize', () => { box = null; });
         }

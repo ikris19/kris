@@ -15,8 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" as="image" href="assets/lotus.webp" fetchpriority="high">
-    <link href="css/home.css?v=20261222n" rel="stylesheet">
+    <link rel="preload" as="script" href="js/lotus.js?v=20261222o">
+    <link href="css/home.css?v=20261222o" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -43,8 +43,6 @@
     <!-- ======= Hero ======= -->
     <section id="hero" class="hero">
         <div class="lotus" aria-hidden="true">
-            <img src="assets/lotus.webp" alt="" width="1376" height="683" fetchpriority="high">
-            <div class="glow"></div>
             <svg class="traces" viewBox="0 0 1376 683" fill="none">
                 <path class="trace" pathLength="1" style="--i:0" d="M681 596V643L664 660H470L440 690H180L150 720H-60"/>
                 <path class="trace" pathLength="1" style="--i:1" d="M677 596V632L661 648H400L376 672H250"/>
@@ -59,6 +57,8 @@
                 <circle class="pad" style="--i:4" cx="1500" cy="720" r="6"/>
                 <circle class="pad" style="--i:5" cx="1180" cy="720" r="6"/>
             </svg>
+            <div class="glow"></div>
+            <canvas class="bloom"></canvas><noscript><img class="bloom" src="assets/lotus-3d.webp" alt="" width="1000" height="1000"></noscript>
             <span class="signal" style="--i:0;--x:29.07%;--y:94.88%;--len:18.97%;--from:92%;--to:0%"></span>
             <span class="signal" style="--i:1;--x:51.82%;--y:94.88%;--len:15.77%;--from:0%;--to:92%"></span>
             <span class="signal" style="--i:2;--x:13.08%;--y:101.02%;--len:18.90%;--from:92%;--to:0%"></span>
@@ -277,7 +277,10 @@
                     </div>
                 </article>
             </div>
-            <p class="more" data-reveal><a href="projects.html">Read about the projects in detail <i class="bi bi-arrow-right"></i></a></p>
+            <div class="more" data-reveal>
+                <p>Descriptions, technology and source code in one place.</p>
+                <a class="btn btn-line" href="projects.html">View project details <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
     </section>
 
@@ -499,7 +502,8 @@
         </div>
     </dialog>
 
-    <script src="js/home.js?v=20261222n"></script>
+    <script src="js/lotus.js?v=20261222o"></script>
+    <script src="js/home.js?v=20261222o"></script>
 </body>
 
 </html>
