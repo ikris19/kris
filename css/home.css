@@ -45,13 +45,13 @@ button { font: inherit; cursor: pointer; }
    --here is the section's colour, --from the one above it, so each blends into the next.
    --raised is for panels and --bg for sunken parts inside that section. */
 .sec, .foot { background: radial-gradient(60rem 34rem at var(--glow-x, 100%) 30%, var(--glow, transparent), transparent 70%), linear-gradient(var(--from), var(--here) 260px); }
-#about         { --from: #12121a; --here: #24142f; --raised: #311d3f; --bg: #1a0e23; --glow: rgb(242 123 189 / .13); }
+#about         { --from: #1f1536; --here: #24142f; --raised: #311d3f; --bg: #1a0e23; --glow: rgb(242 123 189 / .13); }
 #projects      { --from: #24142f; --here: #151b3a; --raised: #212850; --bg: #0e1229; --glow: rgb(110 130 255 / .14); --glow-x: 0%; }
 #resume        { --from: #151b3a; --here: #0f2a27; --raised: #183a36; --bg: #091c1a; --glow: rgb(79 208 139 / .13); }
 #certificates  { --from: #0f2a27; --here: #2c1536; --raised: #3a1f47; --bg: #1f0e27; --glow: rgb(200 120 255 / .13); --glow-x: 0%; }
 #organizations { --from: #2c1536; --here: #151b3a; --raised: #212850; --bg: #0e1229; --glow: rgb(110 130 255 / .14); }
 #contact       { --from: #151b3a; --here: #35162d; --raised: #45203b; --bg: #260e20; --glow: rgb(242 123 189 / .15); --glow-x: 0%; }
-#list          { --from: #12121a; --here: #151b3a; --raised: #212850; --bg: #0e1229; --glow: rgb(110 130 255 / .14); }
+#list          { --from: #1f1536; --here: #151b3a; --raised: #212850; --bg: #0e1229; --glow: rgb(110 130 255 / .14); }
 .foot          { --from: #35162d; --here: #12121a; }
 #top-of-page .foot { --from: #151b3a; }
 .sec, .foot    { --line: rgb(255 255 255 / .14); --soft: #c5bccb; }
@@ -87,6 +87,16 @@ button { font: inherit; cursor: pointer; }
 .mark path { fill: var(--bg); stroke: var(--pink); stroke-width: 1.8; stroke-linejoin: round; transform-origin: 16px 26px; transition: transform .5s var(--out), fill .3s; }
 .menu-btn { display: none; }
 
+/* ── Night sky behind the lotus: colour, a dotted circuit-board grid, and slow lights ── */
+.sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#11121f, #171a3c 48%, #1f1536); }
+.sky i { position: absolute; border-radius: 50%; }
+.sky i:nth-child(1) { left: 48%; top: -14%; width: max(56vw, 620px); aspect-ratio: 1; background: radial-gradient(closest-side, rgb(158 84 224 / .40), rgb(158 84 224 / .16) 50%, transparent); }
+.sky i:nth-child(2) { left: -16%; top: 26%; width: max(54vw, 560px); aspect-ratio: 1; background: radial-gradient(closest-side, rgb(64 98 226 / .32), rgb(64 98 226 / .12) 50%, transparent); }
+.sky i:nth-child(3) { left: 56%; top: 52%; width: max(46vw, 520px); aspect-ratio: 1.5; background: radial-gradient(closest-side, rgb(40 178 150 / .27), rgb(40 178 150 / .09) 52%, transparent); }
+.sky::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgb(196 206 255 / .20) 1px, transparent 1.5px) 0 0 / 30px 30px; -webkit-mask-image: radial-gradient(90% 90% at 74% 58%, #000, transparent); mask-image: radial-gradient(90% 90% at 74% 58%, #000, transparent); }
+.sky::after { content: ''; position: absolute; inset: 0; background: url(../assets/grain.png), linear-gradient(rgb(31 21 54 / 0), rgb(31 21 54 / .75) 60%, #1f1536) bottom / 100% min(240px, 45%) no-repeat; }
+.hero, .page-head { --soft: #c8c1d3; --edge: #857c98; }
+
 /* ── Hero ── */
 .hero { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: max(620px, 100svh); padding-block: 90px 130px; overflow: hidden; contain: paint; }
 .hero-text { position: relative; z-index: 2; }
@@ -103,7 +113,7 @@ h1 span { display: block; }
 .glow { position: absolute; left: 28%; top: 9%; width: 44%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 150 205 / .3), transparent); opacity: .5; pointer-events: none; }
 .traces { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .trace { stroke: var(--leaf); stroke-width: 1.6; stroke-linejoin: round; opacity: .42; }
-.pad circle:first-child { fill: var(--bg); stroke: var(--leaf); stroke-width: 1.8; }
+.pad circle:first-child { fill: #14152a; stroke: var(--leaf); stroke-width: 1.8; }
 .pad circle:last-child { fill: var(--leaf); }
 /* the chip the lotus grows from; it covers the end of the stem */
 .chip rect { fill: #171a22; stroke: var(--leaf); stroke-width: 1.6; }
@@ -322,8 +332,12 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 
     /* quietly, while the hero is on screen */
     .js .die { animation: pulse 2.4s ease-in-out 1.6s infinite alternate; }
+    .js .sky { animation: fade 1.2s both; }
+    .js .sky i { animation: drift 19s ease-in-out infinite alternate; }
+    .js .sky i:nth-child(2) { animation-name: drift-2; animation-duration: 24s; }
+    .js .sky i:nth-child(3) { animation-name: drift-2; animation-duration: 16s; }
     .js .glow { animation: breathe 6s ease-in-out infinite alternate; }
-    .js .rest :is(.glow, .die) { animation-play-state: paused; }
+    .js .rest :is(.glow, .die, .sky i) { animation-play-state: paused; }
 
     /* once, as each part scrolls into view */
     .js [data-reveal] { opacity: 0; transform: translateY(18px); }
@@ -376,6 +390,8 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pulse { to { opacity: .45; } }
+@keyframes drift { from { transform: translate(-7%, -4%) scale(.94); } to { transform: translate(8%, 9%) scale(1.12); } }
+@keyframes drift-2 { from { transform: translate(8%, 7%) scale(1.08); } to { transform: translate(-8%, -8%) scale(.92); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
