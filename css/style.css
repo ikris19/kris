@@ -4,18 +4,18 @@
    ============================================================ */
 
 :root {
-    --accent: #ff6ec4;
-    --accent-dim: rgba(255, 110, 196, 0.18);
-    --accent-glow: rgba(255, 110, 196, 0.30);
+    --accent: #f27bbd;
+    --accent-dim: rgba(242, 123, 189, 0.18);
+    --accent-glow: rgba(242, 123, 189, 0.30);
     --bg: #12121a;
     --bg-alt: #1a1824;
     --bg-card: rgba(255, 255, 255, 0.04);
-    --bg-card-hov: rgba(255, 110, 196, 0.07);
+    --bg-card-hov: rgba(242, 123, 189, 0.07);
     --text: #ffffff;
     --text-muted: #b9adbd;
     --text-dim: rgba(255, 255, 255, 0.30);
     --border: rgba(255, 255, 255, 0.08);
-    --border-ac: rgba(255, 110, 196, 0.25);
+    --border-ac: rgba(242, 123, 189, 0.25);
     --radius: 10px;
     --font: 'Instrument Sans', 'Segoe UI', sans-serif;
     --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
@@ -350,7 +350,7 @@ img {
 
 .about-img:hover {
     transform: scale(1.02) rotate(1deg);
-    box-shadow: 0 12px 48px rgba(255, 110, 196, 0.2);
+    box-shadow: 0 12px 48px rgba(242, 123, 189, 0.2);
 }
 
 .about-role {
@@ -418,7 +418,7 @@ img {
     background: var(--bg-card-hov);
     border-color: var(--border-ac);
     transform: translateY(-4px);
-    box-shadow: 0 8px 32px rgba(255, 110, 196, 0.14);
+    box-shadow: 0 8px 32px rgba(242, 123, 189, 0.14);
 }
 
 .int-card i {
@@ -479,7 +479,7 @@ img {
     height: 14px;
     background: var(--accent);
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 110, 196, 0.4);
+    box-shadow: 0 0 10px rgba(242, 123, 189, 0.4);
 }
 
 .res-item h4 {
@@ -567,7 +567,7 @@ img {
     font-size: 13px;
     border-radius: 7px;
     transition: all var(--transition);
-    box-shadow: 0 6px 24px rgba(255, 110, 196, 0.25);
+    box-shadow: 0 6px 24px rgba(242, 123, 189, 0.25);
 }
 
 .btn-dl:hover {
@@ -591,7 +591,7 @@ img {
     background: var(--bg-card-hov);
     border-color: var(--border-ac);
     transform: translateY(-5px);
-    box-shadow: 0 8px 32px rgba(255, 110, 196, 0.14);
+    box-shadow: 0 8px 32px rgba(242, 123, 189, 0.14);
 }
 
 .org-icon {
@@ -676,7 +676,7 @@ img {
 .proj-card:hover {
     border-color: var(--border-ac);
     transform: translateY(-5px);
-    box-shadow: 0 8px 32px rgba(255, 110, 196, 0.14);
+    box-shadow: 0 8px 32px rgba(242, 123, 189, 0.14);
 }
 
 .proj-img-wrap {
@@ -774,7 +774,7 @@ img {
 .cert-card:hover {
     border-color: var(--border-ac);
     transform: translateY(-5px);
-    box-shadow: 0 8px 32px rgba(255, 110, 196, 0.14);
+    box-shadow: 0 8px 32px rgba(242, 123, 189, 0.14);
 }
 
 .cert-image-wrap {
@@ -1068,8 +1068,8 @@ img {
 .con-form input:focus,
 .con-form textarea:focus {
     border-color: var(--accent);
-    background: rgba(255, 110, 196, 0.05);
-    box-shadow: 0 0 0 3px rgba(255, 110, 196, 0.12);
+    background: rgba(242, 123, 189, 0.05);
+    box-shadow: 0 0 0 3px rgba(242, 123, 189, 0.12);
 }
 
 .con-form input::placeholder,
@@ -1093,7 +1093,7 @@ img {
     font-weight: 700;
     cursor: pointer;
     transition: all var(--transition);
-    box-shadow: 0 6px 24px rgba(255, 110, 196, 0.2);
+    box-shadow: 0 6px 24px rgba(242, 123, 189, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1137,7 +1137,7 @@ img {
     visibility: hidden;
     transform: translateY(8px);
     transition: all var(--transition);
-    box-shadow: 0 4px 20px rgba(255, 110, 196, 0.25);
+    box-shadow: 0 4px 20px rgba(242, 123, 189, 0.25);
 }
 
 .back-to-top.active {
@@ -1228,9 +1228,7 @@ img {
     justify-content: space-between;
     padding: 0 clamp(20px, 5vw, 80px);
     height: 64px;
-    background: rgba(18, 18, 26, 0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(18, 18, 26, 0.92);
     border-bottom: 1px solid transparent;
     transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
@@ -1313,8 +1311,8 @@ img {
     inset: 0;
     pointer-events: none;
     background-image:
-        linear-gradient(rgba(255, 110, 196, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 110, 196, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(242, 123, 189, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 123, 189, 0.06) 1px, transparent 1px);
     background-size: 60px 60px;
     animation: circuitShift 18s linear infinite;
 }
@@ -1375,7 +1373,7 @@ img {
 }
 
 .skill-tag-pill:hover {
-    background: rgba(255, 110, 196, 0.22);
+    background: rgba(242, 123, 189, 0.22);
     border-color: var(--accent);
     transform: translateY(-2px);
 }
@@ -1552,14 +1550,14 @@ img {
 }
 
 /* ── Matches the redesigned homepage (css/home.css) ── */
-.stn-brand, .subpage-title { font-family: 'Syne', 'Segoe UI', sans-serif; }
+.stn-brand, .subpage-title { font-family: var(--font); font-weight: 600; }
 .stn-brand .stn-accent { color: #fff; }
 .stn-links a { font-size: 15px; }
 .subpage-hero { padding: 170px 0 90px; }
 .subpage-hero-bg { background: linear-gradient(rgba(18, 18, 26, .72), rgba(18, 18, 26, .72) 60%, #12121a), url('../assets/lotus_backup.jpg') center 42% / max(1200px, 100%) auto no-repeat; animation: none; }
 .subpage-hero-bg::after { display: none; }
 .subpage-hero .sec-label { display: none; }
-.subpage-title { text-transform: none; letter-spacing: -.03em; font-weight: 700; }
+.subpage-title { text-transform: none; letter-spacing: -.035em; font-weight: 600; }
 .subpage-sub { font-size: 1.1rem; color: #fbf3f8; }
 .proj-card-detail .pcd-body p, .res-item p, .res-item ul, .con-info-item p { font-size: 15px !important; }
 .proj-card-detail .pcd-body h4 { font-size: 1.25rem; }
