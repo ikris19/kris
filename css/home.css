@@ -102,11 +102,18 @@ h1 span { display: block; }
 .bloom { position: absolute; left: 26.8%; top: -4.33%; width: 46.51%; height: auto; aspect-ratio: 1; }
 .glow { position: absolute; left: 28%; top: 9%; width: 44%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 150 205 / .3), transparent); opacity: .5; pointer-events: none; }
 .traces { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.trace { stroke: var(--leaf); stroke-width: 1.5; opacity: .3; }
-.pad { fill: var(--bg); stroke: var(--leaf); stroke-width: 2.2; }
-/* a signal is a small bar sliding along one straight run of a trace */
-.signal { position: absolute; left: var(--x); top: var(--y); width: var(--len); height: 0; opacity: 0; }
-.signal::before { content: ''; position: absolute; left: 0; top: -1px; width: 22px; height: 2px; border-radius: 2px; background: var(--gold); }
+.trace { stroke: var(--leaf); stroke-width: 1.6; stroke-linejoin: round; opacity: .42; }
+.pad circle:first-child { fill: var(--bg); stroke: var(--leaf); stroke-width: 1.8; }
+.pad circle:last-child { fill: var(--leaf); }
+/* the chip the lotus grows from; it covers the end of the stem */
+.chip rect { fill: #171a22; stroke: var(--leaf); stroke-width: 1.6; }
+.chip .die { fill: rgb(79 208 139 / .16); stroke-width: 1; stroke-opacity: .55; }
+.pins { stroke: #a9c9b8; stroke-width: 3.4; }
+.mark-dot { fill: var(--leaf); }
+/* a point of light that follows a line from its pad to the chip (js/home.js).
+   The box is as big as the artwork, so moving it by % follows the drawing at any size. */
+.signal { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.signal::before { content: ''; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, #fff3cf 18%, rgb(245 213 138 / .55) 38%, transparent); }
 
 /* ── About ── */
 .about { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
@@ -308,14 +315,15 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 @media (prefers-reduced-motion: no-preference) {
     /* once, on load */
     .js .trace { stroke-dasharray: 1; animation: draw 1.4s ease-in-out calc(.1s + var(--i) * .07s) both; }
-    .js .pad { animation: fade .4s calc(1.2s + var(--i) * .08s) both; }
+    .js .pad { animation: fade .5s calc(1s + var(--i) * .09s) both; }
+    .js .chip { animation: fade .5s both; }
     .js :is(h1, .role, .pitch, .actions, .hero .socials) { animation: up .7s var(--out) calc(.1s + var(--n, 0) * .07s) both; }
     h1 { --n: 1; } .role { --n: 2; } .pitch { --n: 3; } .actions { --n: 4; } .hero .socials { --n: 5; }
 
     /* quietly, while the hero is on screen */
+    .js .die { animation: pulse 2.4s ease-in-out 1.6s infinite alternate; }
     .js .glow { animation: breathe 6s ease-in-out infinite alternate; }
-    .js .signal { animation: signal 6s linear calc(2.4s + var(--i) * 1.5s) infinite; }
-    .js .rest :is(.glow, .signal) { animation-play-state: paused; }
+    .js .rest :is(.glow, .die) { animation-play-state: paused; }
 
     /* once, as each part scrolls into view */
     .js [data-reveal] { opacity: 0; transform: translateY(18px); }
@@ -364,10 +372,10 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .signal { display: none; }
     *, ::before, ::after { transition-duration: .01s !important; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pulse { to { opacity: .45; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes up { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.97); } }
@@ -379,12 +387,6 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
 @keyframes drop { 40% { translate: 0 5px; } }
 @keyframes send { 40% { translate: 5px -5px; } }
 @keyframes breathe { from { opacity: .25; } to { opacity: .9; } }
-@keyframes signal {
-    0% { opacity: 0; transform: translateX(var(--from)); }
-    6% { opacity: 1; }
-    44% { opacity: 1; }
-    50%, 100% { opacity: 0; transform: translateX(var(--to)); }
-}
 
 /* ── Tablet and phone ── */
 @media (max-width: 860px) {

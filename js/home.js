@@ -131,7 +131,8 @@
         /* ── Hero glow and signals rest when off screen, and while the page is scrolling ── */
         const hero = $('#hero');
         let seen = true, timer = 0;
-        const rest = on => hero.classList.toggle('rest', on);
+        const lights = [];
+        const rest = on => { hero.classList.toggle('rest', on); lights.forEach(l => on ? l.pause() : l.play()); };
         new IntersectionObserver(e => { seen = e[0].isIntersecting; rest(!seen); }).observe(hero);
         addEventListener('scroll', () => {
             if (!seen) return;
@@ -139,6 +140,22 @@
             clearTimeout(timer);
             timer = setTimeout(() => { timer = 0; rest(!seen); }, 180);
         }, { passive: true });
+
+        /* ── Points of light run along the circuit into the chip ── */
+        const lines = document.querySelectorAll('.trace');
+        if (!calm) [0, 5, 8, 3, 6, 1, 4, 9].forEach((n, turn) => {
+            const at = lines[n].getAttribute('d').match(/[\d.]+ [\d.]+/g).map(p => p.split(' ').map(Number)).reverse();
+            const far = [0];
+            for (let i = 1; i < at.length; i++) far.push(far[i - 1] + Math.hypot(at[i][0] - at[i - 1][0], at[i][1] - at[i - 1][1]));
+            const all = far[far.length - 1], trip = all / 110 / 9.6;     // share of each 9.6 s round spent moving
+            const steps = at.map(([x, y], i) => ({ offset: far[i] / all * trip, opacity: 1, transform: `translate(${x / 13.76}%, ${y / 6.83}%)` }));
+            const end = steps[steps.length - 1].transform;
+            const dot = document.createElement('span');
+            dot.className = 'signal';
+            $('.lotus').append(dot);
+            lights.push(dot.animate([...steps, { offset: trip + 0.03, opacity: 0, transform: end }, { offset: 1, opacity: 0, transform: end }],
+                { duration: 9600, delay: 2200 + turn * 1200, iterations: Infinity }));
+        });
 
         /* ── Lotus: leans toward the pointer, glows and lets go of sparks when touched ── */
         const lotus = $('.lotus');

@@ -15,8 +15,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preload" as="script" href="js/lotus.js?v=20261222p">
-    <link href="css/home.css?v=20261222p" rel="stylesheet">
+    <link rel="preload" as="script" href="js/lotus.js?v=20261222q">
+    <link href="css/home.css?v=20261222q" rel="stylesheet">
     <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -43,26 +43,36 @@
     <!-- ======= Hero ======= -->
     <section id="hero" class="hero">
         <div class="lotus" aria-hidden="true">
-            <svg class="traces" viewBox="0 0 1376 683" fill="none">
-                <path class="trace" pathLength="1" style="--i:0" d="M681 596V643L664 660H470L440 690H180L150 720H-60"/>
-                <path class="trace" pathLength="1" style="--i:1" d="M677 596V632L661 648H400L376 672H250"/>
-                <path class="trace" pathLength="1" style="--i:2" d="M685 596V688L673 700H330L310 720H60"/>
-                <path class="trace" pathLength="1" style="--i:3" d="M697 596V632L713 648H930L954 672H1100"/>
-                <path class="trace" pathLength="1" style="--i:4" d="M693 596V643L710 660H890L920 690H1240L1270 720H1500"/>
-                <path class="trace" pathLength="1" style="--i:5" d="M689 596V688L701 700H1010L1030 720H1180"/>
-                <circle class="pad" style="--i:0" cx="-60" cy="720" r="6"/>
-                <circle class="pad" style="--i:1" cx="250" cy="672" r="6"/>
-                <circle class="pad" style="--i:2" cx="60" cy="720" r="6"/>
-                <circle class="pad" style="--i:3" cx="1100" cy="672" r="6"/>
-                <circle class="pad" style="--i:4" cx="1500" cy="720" r="6"/>
-                <circle class="pad" style="--i:5" cx="1180" cy="720" r="6"/>
-            </svg>
             <div class="glow"></div>
             <canvas class="bloom"></canvas><noscript><img class="bloom" src="assets/lotus-3d.webp" alt="" width="1000" height="1000"></noscript>
-            <span class="signal" style="--i:0;--x:29.07%;--y:94.88%;--len:18.97%;--from:92%;--to:0%"></span>
-            <span class="signal" style="--i:1;--x:51.82%;--y:94.88%;--len:15.77%;--from:0%;--to:92%"></span>
-            <span class="signal" style="--i:2;--x:13.08%;--y:101.02%;--len:18.90%;--from:92%;--to:0%"></span>
-            <span class="signal" style="--i:3;--x:66.86%;--y:101.02%;--len:23.26%;--from:0%;--to:92%"></span>
+            <svg class="traces" viewBox="0 0 1376 683" fill="none">
+                <path class="trace" pathLength="1" style="--i:0" d="M641 601L532 601L512 621L482 621"/>
+                <path class="trace" pathLength="1" style="--i:0" d="M737 601L846 601L866 621L896 621"/>
+                <path class="trace" pathLength="1" style="--i:1" d="M641 612L543 612L515 640L450 640"/>
+                <path class="trace" pathLength="1" style="--i:1" d="M737 612L835 612L863 640L928 640"/>
+                <path class="trace" pathLength="1" style="--i:2" d="M641 623L554 623L518 659L470 659L450 679L425 679"/>
+                <path class="trace" pathLength="1" style="--i:2" d="M737 623L824 623L860 659L908 659L928 679L953 679"/>
+                <path class="trace" pathLength="1" style="--i:3" d="M664 634L664 654L639 679L498 679"/>
+                <path class="trace" pathLength="1" style="--i:3" d="M714 634L714 654L739 679L880 679"/>
+                <path class="trace" pathLength="1" style="--i:4" d="M680 634L680 672L653 699L452 699"/>
+                <path class="trace" pathLength="1" style="--i:4" d="M698 634L698 672L725 699L926 699"/>
+                <g class="pad" style="--i:0"><circle cx="476" cy="621" r="6"/><circle cx="476" cy="621" r="2"/></g>
+                <g class="pad" style="--i:0"><circle cx="902" cy="621" r="6"/><circle cx="902" cy="621" r="2"/></g>
+                <g class="pad" style="--i:1"><circle cx="444" cy="640" r="6"/><circle cx="444" cy="640" r="2"/></g>
+                <g class="pad" style="--i:1"><circle cx="934" cy="640" r="6"/><circle cx="934" cy="640" r="2"/></g>
+                <g class="pad" style="--i:2"><circle cx="419" cy="679" r="6"/><circle cx="419" cy="679" r="2"/></g>
+                <g class="pad" style="--i:2"><circle cx="959" cy="679" r="6"/><circle cx="959" cy="679" r="2"/></g>
+                <g class="pad" style="--i:3"><circle cx="492" cy="679" r="6"/><circle cx="492" cy="679" r="2"/></g>
+                <g class="pad" style="--i:3"><circle cx="886" cy="679" r="6"/><circle cx="886" cy="679" r="2"/></g>
+                <g class="pad" style="--i:4"><circle cx="446" cy="699" r="6"/><circle cx="446" cy="699" r="2"/></g>
+                <g class="pad" style="--i:4"><circle cx="932" cy="699" r="6"/><circle cx="932" cy="699" r="2"/></g>
+                <g class="chip">
+                    <path class="pins" d="M635 601h6M737 601h6M635 612h6M737 612h6M635 623h6M737 623h6M664 634v6M680 634v6M698 634v6M714 634v6"/>
+                    <rect x="641" y="590" width="96" height="44" rx="7"/>
+                    <rect class="die" x="661" y="600" width="56" height="24" rx="4"/>
+                    <circle class="mark-dot" cx="650" cy="625" r="2"/>
+                </g>
+            </svg>
         </div>
 
         <div class="wrap hero-text">
@@ -502,8 +512,8 @@
         </div>
     </dialog>
 
-    <script src="js/lotus.js?v=20261222p"></script>
-    <script src="js/home.js?v=20261222p"></script>
+    <script src="js/lotus.js?v=20261222q"></script>
+    <script src="js/home.js?v=20261222q"></script>
 </body>
 
 </html>
