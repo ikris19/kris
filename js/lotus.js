@@ -113,6 +113,7 @@ window.Lotus = (canvas, { still = false } = {}) => {
             else {
                 float o = smoothstep(.45, 1., open);
                 if (kind.x > 1.5) { p.xz *= mix(.35, 1., o) * (1. + .05 * sin(time * 1.3 + pos.x * 30.) * kind.y); p.y *= mix(.6, 1., o); }
+                else p.xz *= mix(.30, 1., o);   // the heart widens as the bud opens
                 p = head(p); N = turn * nor; D = length(pos.xz);
             }
             gl_Position = place(p);
@@ -279,7 +280,7 @@ window.Lotus = (canvas, { still = false } = {}) => {
         last = now;
         // on a slow device, draw fewer pixels rather than fewer frames
         if (gap < 250) { slow += gap; if (++frames === 40) { if (slow / 40 > 22 && quality > 0.8) { quality = Math.max(0.75, quality * 0.75); fit(); } slow = frames = 0; } }
-        const dt = Math.min(gap, 50) / 1000;
+        const dt = Math.min(gap, 120) / 1000;
         time += dt;
         px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4);
         wide += (wantWide - wide) * Math.min(1, dt * 3);
