@@ -3,243 +3,293 @@
 
 <head>
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta name="description"
-        content="Projects by Kristine Joy Igang - Computer Engineering Student at University of Bohol">
-    <meta name="keywords" content="projects,Kristine Joy Igang,portfolio,computer engineering">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Projects by Kristine Joy Igang, Computer Engineering student at the University of Bohol">
+    <meta name="keywords" content="projects,portfolio,computer engineering,Kristine Joy Igang,University of Bohol">
+    <meta name="theme-color" content="#12121a">
     <title>Projects – Kristine Joy Igang</title>
-
-    <!-- Favicon -->
     <link href="assets/favicon.ico" rel="icon">
 
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Vendor CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/css/glightbox.min.css" rel="stylesheet">
-
-    <!-- Main CSS -->
-    <link href="css/style.css?v=20261222f" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preload" as="image" href="assets/lotus.webp" fetchpriority="high">
+    <link href="css/home.css?v=20261222h" rel="stylesheet">
+    <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body>
+<body id="top-of-page">
+    <a class="skip" href="#list">Skip to projects</a>
 
-    <!-- ======= Top Nav Bar ======= -->
-    <nav class="subpage-topnav" id="subpageNav">
-        <a href="index.html" class="stn-brand">
-            <span class="stn-name">Kristine Joy</span><span class="stn-accent"> Igang</span>
-        </a>
-        <div class="stn-links">
+    <span id="sentinel" aria-hidden="true"></span>
+
+    <!-- ======= Navigation ======= -->
+    <header class="top" id="top">
+        <a href="index.html" class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="p1" d="M16 26C8 25 3.500 19.500 3 12c6 .5 11 5 13 14Z"/><path class="p2" d="M16 26c8-1 12.500-6.500 13-14-6 .5-11 5-13 14Z"/><path class="p3" d="M16 26C10.500 20 10.500 11 16 4c5.500 7 5.500 16 0 22Z"/></svg>Kristine Joy Igang</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+        <nav class="nav" id="nav" aria-label="Main">
             <a href="index.html#about">About</a>
-            <a href="resume.html">Resume</a>
+            <a href="index.html#resume">Resume</a>
             <a href="index.html#organizations">Organizations</a>
-            <a href="projects.html" class="active">Projects</a>
+            <a href="projects.html" class="on" aria-current="page">Projects</a>
             <a href="index.html#certificates">Certificates</a>
-            <a href="contact.html">Contact</a>
-        </div>
-        <button class="stn-mobile-btn" id="stnMobileBtn" aria-label="Menu">
-            <i class="bi bi-list"></i>
-        </button>
-    </nav>
+            <a href="index.html#contact" class="nav-cta">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Mobile Nav Overlay -->
-    <div class="mobile-nav-overlay" id="mobileNav">
-        <button class="mobile-nav-close" id="mobileNavClose"><i class="bi bi-x-lg"></i></button>
-        <a href="index.html" class="mno-link">Home</a>
-        <a href="index.html#about" class="mno-link">About</a>
-        <a href="resume.html" class="mno-link">Resume</a>
-        <a href="index.html#organizations" class="mno-link">Organizations</a>
-        <a href="projects.html" class="mno-link">Projects</a>
-        <a href="index.html#certificates" class="mno-link">Certificates</a>
-        <a href="contact.html" class="mno-link">Contact</a>
-    </div>
-
-    <!-- ======= Page Hero ======= -->
-    <section class="subpage-hero">
-        <div class="subpage-hero-inner">
-            <span class="sec-label">What I've Built</span>
-            <h1 class="subpage-title">Projects</h1>
-            <p class="subpage-sub">A collection of software, hardware, and web projects</p>
-        </div>
-        <div class="subpage-hero-bg"></div>
-    </section>
-
-    <!-- ======= Projects Content ======= -->
-    <section class="sec">
-        <div class="container">
-
-            <!-- Land Use Inventory -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/c-final.webp" alt="Land Use Inventory">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">C Programming</span>
-                    <h4>Land Use Inventory</h4>
-                    <p>The Land Use Inventory Program, developed in C, manages land use data by allowing users to add,
-                        search, and view lots, and calculates areas using the shoelace formula. It features a
-                        user-friendly menu ensuring accurate data by verifying land use categories.</p>
-                </div>
-            </div>
-
-            <!-- Self-Introduction Webpage -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/web-design.webp" alt="Self-Introduction Webpage">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">HTML / CSS</span>
-                    <h4>Self-Introduction Webpage</h4>
-                    <p>An online self-introduction page carefully designed to highlight personal journey, achievements,
-                        and interests. Visitors can get a detailed overview of background, skills, and ways to get in
-                        touch.</p>
-                </div>
-            </div>
-
-            <!-- Java Login Application -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/java-application.webp" alt="Java Login Application">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Java / Swing</span>
-                    <h4>Java Login Application</h4>
-                    <p>A beginner-friendly GUI login application using Java Swing. It provides a hands-on experience for
-                        building a basic but functional user authentication system with a clean, intuitive interface for
-                        credential management.</p>
-                </div>
-            </div>
-
-            <!-- Web Application -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/midterm.webp" alt="Web Application">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Java / HTML / CSS</span>
-                    <h4>Web Application</h4>
-                    <p>Designed a Java and HTML merger system for a powerful and secure website, with Java managing
-                        back-end data processing and HTML defining the front-end layout. CSS enhances the visual design
-                        while JavaScript adds interactivity.</p>
-                </div>
-            </div>
-
-            <!-- Laboratory Management System -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/system.webp" alt="Laboratory Management System">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Full Stack</span>
-                    <h4>Laboratory Management System</h4>
-                    <p>A Laboratory Management System (LMS) that streamlines lab equipment administration for
-                        administrators, teachers, and students, ensuring efficient resource management and collaborative
-                        learning in an academic environment.</p>
-                </div>
-            </div>
-
-            <!-- Python Root Finder -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/python.webp" alt="Python Root Finder">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Python</span>
-                    <h4>Python Numerical Methods Root Finder</h4>
-                    <p>A Python-based desktop app that helps users find equation roots using methods like Bisection,
-                        Newton-Raphson, Secant, and Graphical analysis. It visualizes each method step-by-step through
-                        dynamic plots and tables.</p>
-                    <a href="https://github.com/ikris19/Python-Root-Finder/blob/main/Python%20Code" target="_blank"
-                        class="pcd-link"><i class="bi bi-github"></i> View Code</a>
-                </div>
-            </div>
-
-            <!-- MATLAB Root Finder -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/matlab.webp" alt="MATLAB Root Finder">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">MATLAB</span>
-                    <h4>MATLAB Numerical Methods Root Finder</h4>
-                    <p>A MATLAB GUI application that helps students and educators solve nonlinear equations using
-                        classic
-                        root-finding methods. Supports user-defined functions, visual plotting, and step-by-step
-                        iteration outputs.</p>
-                    <a href="https://github.com/ikris19/Matlab-/blob/main/Matlab%20Code" target="_blank"
-                        class="pcd-link"><i class="bi bi-github"></i> View Code</a>
-                </div>
-            </div>
-
-            <!-- Sumobot / Hockeybot -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/sumohockeybot.webp" alt="Sumobot / Hockeybot">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Arduino / Robotics</span>
-                    <h4>Sumobot and Hockeybot</h4>
-                    <p>A dual-mode Arduino robot that switches between autonomous sumo battles and Bluetooth-controlled
-                        hockey play. Combines sensor-based logic with wireless control, making it a fun and educational
-                        tool for robotics and embedded systems.</p>
-                    <a href="https://github.com/ikris19/Sumobot-Hockeybot-/blob/main/SumoHockeyBot.ino" target="_blank"
-                        class="pcd-link"><i class="bi bi-github"></i> View Code</a>
-                </div>
-            </div>
-
-            <!-- 3-Bit to 16-Segment Letter Decoder – Semi-Finals -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/3-bit-to-16-segment-letter-decoder-semifinal.webp"
-                        alt="3-Bit to 16-Segment Letter Decoder Semi-Finals">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Digital Logic / Hardware</span>
-                    <h4>3-Bit to 16-Segment Letter Decoder (Semi-Finals)</h4>
-                    <p>A hardware project that implements a 3-bit to 16-segment letter decoder circuit. Using
-                        combinational logic design, this decoder maps 3-bit binary inputs to corresponding outputs that
-                        drive a 16-segment display to show uppercase letters — submitted as the Semi-Finals examination
-                        output.</p>
-                </div>
-            </div>
-
-            <!-- 3-Bit to 16-Segment Letter Decoder – Midterm -->
-            <div class="proj-card-detail">
-                <div class="pcd-img">
-                    <img loading="lazy" decoding="async" src="assets/thumbs/3-bit-to-16-segment-letter-decoder-midterm.webp"
-                        alt="3-Bit to 16-Segment Letter Decoder Midterm">
-                </div>
-                <div class="pcd-body">
-                    <span class="pcd-badge">Digital Logic / Hardware</span>
-                    <h4>3-Bit to 16-Segment Letter Decoder (Midterm)</h4>
-                    <p>A logic circuit design project that decodes 3-bit binary values into 16-segment display signals
-                        for alphabetical character representation. This version was designed and tested as the Midterm
-                        examination deliverable, showcasing Boolean algebra simplification and circuit implementation.
-                    </p>
-                </div>
-            </div>
-
+    <main>
+    <!-- ======= Page heading ======= -->
+    <section class="page-head">
+        <img class="page-lotus" src="assets/lotus.webp" alt="" width="1376" height="683" fetchpriority="high">
+        <div class="wrap">
+            <h1><span>Projects</span></h1>
+            <p class="pitch">IoT devices, robots, circuits and software I have designed and built as a Computer Engineering student.</p>
         </div>
     </section>
 
-    <!-- ======= Footer ======= -->
-    <footer id="footer">
-        <div class="container text-center">
-            <p>&copy; 2025 <strong>Kristine Joy Igang</strong> — All rights reserved.</p>
+    <!-- ======= Projects ======= -->
+    <section id="list" class="sec page-list">
+        <div class="wrap">
+            <div class="list-head" data-reveal>
+                <p id="projCount" aria-live="polite">17 projects</p>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button type="button" data-filter="" aria-pressed="true">All</button>
+                    <button type="button" data-filter="software" aria-pressed="false">Software</button>
+                    <button type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+                    <button type="button" data-filter="web" aria-pressed="false">Web</button>
+                </div>
+            </div>
+            <div class="proj-list" id="projGrid">
+                <article class="proj" data-tags="hardware software web" data-reveal>
+                    <a href="assets/IOT-BASED SMART FIRE ALARM AND SUPRESSION SYSTEM WITH TELEGRAM NOTIFICATION.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Fire Alarm" data-description="Detects hazards with sensors and sends real-time alerts to Telegram.">
+                        <img src="assets/thumbs/iot-based-smart-fire-alarm-and-supression-system.webp?v=2" alt="IoT Smart Fire Alarm" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">IoT, sensors, Telegram</p>
+                        <h2>IoT Smart Fire Alarm</h2>
+                        <p class="about-it">Detects hazards with sensors and sends real-time alerts to Telegram.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/PCB Design.jpg" class="proj-img" data-gallery="projects" data-title="Traffic Light PCB" data-description="A dual-intersection traffic light prototype on a printed circuit board.">
+                        <img src="assets/thumbs/pcb-design.webp?v=2" alt="Traffic Light PCB" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">PCB design</p>
+                        <h2>Traffic Light PCB</h2>
+                        <p class="about-it">A dual-intersection traffic light prototype on a printed circuit board.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware software web" data-reveal>
+                    <a href="assets/iot based smart car park system.jpg" class="proj-img" data-gallery="projects" data-title="IoT Smart Car Park System" data-description="Turns live sensor readings into automated car park management.">
+                        <img src="assets/thumbs/iot-based-smart-car-park-system.webp?v=2" alt="IoT Smart Car Park System" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">ESP32, IoT, web</p>
+                        <h2>IoT Smart Car Park System</h2>
+                        <p class="about-it">Turns live sensor readings into automated car park management.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/sumohockeybot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot and Hockeybot" data-description="One robot, two modes: autonomous sumo and remote-controlled hockey.">
+                        <img src="assets/thumbs/sumohockeybot.webp?v=2" alt="Sumobot and Hockeybot" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Arduino, Bluetooth</p>
+                        <h2>Sumobot and Hockeybot</h2>
+                        <p class="about-it">An Arduino robot with two modes: autonomous sumo matches guided by sensors, and hockey controlled over Bluetooth.</p>
+                        <a class="gh" href="https://github.com/ikris19/Sumobot-Hockeybot-" target="_blank" rel="noopener" aria-label="Sumobot and Hockeybot code on GitHub"><i class="bi bi-github"></i> View code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Multilevel Preemptive Scheduler.jpg" class="proj-img" data-gallery="projects" data-title="Multilevel Preemptive Scheduler" data-description="Simulates how high-priority processes interrupt lower-priority ones.">
+                        <img src="assets/thumbs/multilevel-preemptive-scheduler.webp?v=2" alt="Multilevel Preemptive Scheduler" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Python</p>
+                        <h2>Multilevel Preemptive Scheduler</h2>
+                        <p class="about-it">Simulates how high-priority processes interrupt lower-priority ones.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/python.jpg" class="proj-img" data-gallery="projects" data-title="Python Root Finder" data-description="Finds equation roots with four methods and plots every step.">
+                        <img src="assets/thumbs/python.webp?v=2" alt="Python Root Finder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Python</p>
+                        <h2>Python Root Finder</h2>
+                        <p class="about-it">A desktop app that finds equation roots with the Bisection, Newton-Raphson, Secant and Graphical methods. Each method is shown step by step with plots and tables.</p>
+                        <a class="gh" href="https://github.com/ikris19/Python-Root-Finder" target="_blank" rel="noopener" aria-label="Python Root Finder code on GitHub"><i class="bi bi-github"></i> View code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/system.png" class="proj-img" data-gallery="projects" data-title="Laboratory Management System" data-description="Manages lab equipment for administrators, teachers and students.">
+                        <img src="assets/thumbs/system.webp?v=2" alt="Laboratory Management System" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Full stack</p>
+                        <h2>Laboratory Management System</h2>
+                        <p class="about-it">A system that simplifies lab equipment management for administrators, teachers and students, so shared resources are easier to track.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER SEMIFINAL.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="Logic circuit that shows letters on a 16-segment display.">
+                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-semifinal.webp?v=2" alt="3-Bit to 16-Segment Decoder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Digital logic, semi-final build</p>
+                        <h2>3-Bit to 16-Segment Decoder</h2>
+                        <p class="about-it">A combinational logic circuit that turns 3-bit binary inputs into the signals that show uppercase letters on a 16-segment display. Built for the semi-final examination.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Binary Tree Visualizer.jpg" class="proj-img" data-gallery="projects" data-title="Binary Tree Visualizer" data-description="Displays binary trees, binary search trees and expression trees.">
+                        <img src="assets/thumbs/binary-tree-visualizer.webp?v=2" alt="Binary Tree Visualizer" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Web</p>
+                        <h2>Binary Tree Visualizer</h2>
+                        <p class="about-it">Displays binary trees, binary search trees and expression trees.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/matlab.jpg" class="proj-img" data-gallery="projects" data-title="MATLAB Root Finder" data-description="Solves nonlinear equations and shows each iteration.">
+                        <img src="assets/thumbs/matlab.webp?v=2" alt="MATLAB Root Finder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">MATLAB</p>
+                        <h2>MATLAB Root Finder</h2>
+                        <p class="about-it">A MATLAB app that helps students and educators solve nonlinear equations with classic root-finding methods. It accepts user-defined functions, plots them and lists every iteration.</p>
+                        <a class="gh" href="https://github.com/ikris19/Matlab-" target="_blank" rel="noopener" aria-label="MATLAB Root Finder code on GitHub"><i class="bi bi-github"></i> View code</a>
+                    </div>
+                </article>
+                <article class="proj" data-tags="web software" data-reveal>
+                    <a href="assets/midterm.png" class="proj-img" data-gallery="projects" data-title="Web Application" data-description="A web front end with Java handling the data behind it.">
+                        <img src="assets/thumbs/midterm.webp?v=2" alt="Web Application" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Java, HTML, CSS</p>
+                        <h2>Web Application</h2>
+                        <p class="about-it">A website that joins a Java back end with an HTML front end. Java processes the data, CSS handles the visual design and JavaScript adds interactivity.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/c final.jpg" class="proj-img" data-gallery="projects" data-title="Land Use Inventory" data-description="Stores land lots and calculates their area from coordinates.">
+                        <img src="assets/thumbs/c-final.webp?v=2" alt="Land Use Inventory" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">C</p>
+                        <h2>Land Use Inventory</h2>
+                        <p class="about-it">A C program that manages land use data. Users can add, search and view lots, and the program works out each area with the shoelace formula. It also checks land use categories to keep the records accurate.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Library Management System.jpg" class="proj-img" data-gallery="projects" data-title="Library Management System" data-description="A desktop dashboard for running a library.">
+                        <img src="assets/thumbs/library-management-system.webp?v=2" alt="Library Management System" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Desktop software</p>
+                        <h2>Library Management System</h2>
+                        <p class="about-it">A desktop dashboard for running a library.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="software" data-reveal>
+                    <a href="assets/Java Application.jpg" class="proj-img" data-gallery="projects" data-title="Java Login Application" data-description="A desktop login screen with user authentication.">
+                        <img src="assets/thumbs/java-application.webp?v=2" alt="Java Login Application" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Java Swing</p>
+                        <h2>Java Login Application</h2>
+                        <p class="about-it">A login application built with Java Swing. It covers the basics of user authentication: entering credentials, checking them and giving feedback through a simple interface.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="web" data-reveal>
+                    <a href="assets/Web Design.jpg" class="proj-img" data-gallery="projects" data-title="Self-Introduction Webpage" data-description="A personal page covering background, skills and interests.">
+                        <img src="assets/thumbs/web-design.webp?v=2" alt="Self-Introduction Webpage" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">HTML, CSS</p>
+                        <h2>Self-Introduction Webpage</h2>
+                        <p class="about-it">A personal introduction page covering background, achievements, skills and interests, with ways to get in touch.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/Sumobot.jpg" class="proj-img" data-gallery="projects" data-title="Sumobot" data-description="A robot built for sumobot matches.">
+                        <img src="assets/thumbs/sumobot.webp?v=2" alt="Sumobot" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Robotics</p>
+                        <h2>Sumobot</h2>
+                        <p class="about-it">A robot built for sumobot matches.</p>
+                    </div>
+                </article>
+                <article class="proj" data-tags="hardware" data-reveal>
+                    <a href="assets/3-BIT TO 16-SEGMENT LETTER DECODER MIDTERM.jpg" class="proj-img" data-gallery="projects" data-title="3-Bit to 16-Segment Decoder" data-description="The first version of the letter display circuit.">
+                        <img src="assets/thumbs/3-bit-to-16-segment-letter-decoder-midterm.webp?v=2" alt="3-Bit to 16-Segment Decoder" loading="lazy" decoding="async">
+                        <span class="zoom" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i></span>
+                    </a>
+                    <div class="proj-info">
+                        <p class="tech">Digital logic, midterm build</p>
+                        <h2>3-Bit to 16-Segment Decoder</h2>
+                        <p class="about-it">The first version of the letter decoder, designed and tested for the midterm examination. It applies Boolean algebra simplification to a working circuit.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <footer class="foot">
+        <div class="wrap">
+            <span class="foot-line" data-reveal aria-hidden="true"></span>
+            <div class="foot-main">
+                <div data-reveal>
+                    <a href="index.html" class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="p1" d="M16 26C8 25 3.500 19.500 3 12c6 .5 11 5 13 14Z"/><path class="p2" d="M16 26c8-1 12.500-6.500 13-14-6 .5-11 5-13 14Z"/><path class="p3" d="M16 26C10.500 20 10.500 11 16 4c5.500 7 5.500 16 0 22Z"/></svg>Kristine Joy Igang</a>
+                    <p>Computer Engineering student, University of Bohol</p>
+                </div>
+                <nav class="foot-nav" aria-label="Footer" data-reveal>
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#resume">Resume</a>
+                    <a href="index.html#organizations">Organizations</a>
+                    <a href="projects.html">Projects</a>
+                    <a href="index.html#certificates">Certificates</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+            </div>
+            <div class="foot-end" data-reveal>
+                <p>&copy; 2026 Kristine Joy Igang. All rights reserved.</p>
+                <a href="#top-of-page" class="to-top">Back to top <span><i class="bi bi-arrow-up"></i></span></a>
+            </div>
         </div>
     </footer>
 
-    <!-- Back to Top -->
-    <a href="#" class="back-to-top" title="Back to Top"><i class="bi bi-arrow-up-short"></i></a>
+    <dialog class="viewer" id="viewer" aria-label="Image viewer">
+        <img alt="">
+        <p><strong></strong><span></span></p>
+        <button type="button" class="v-prev" aria-label="Previous image"><i class="bi bi-arrow-left"></i></button>
+        <button type="button" class="v-next" aria-label="Next image"><i class="bi bi-arrow-right"></i></button>
+        <button type="button" class="v-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </dialog>
 
-    <!-- Vendor JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/glightbox@3.2.0/dist/js/glightbox.min.js"></script>
-    <script src="js/subpage.js?v=20261222f"></script>
+    <script src="js/home.js?v=20261222h"></script>
 </body>
 
 </html>
