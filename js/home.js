@@ -230,10 +230,11 @@
         });
     }
 
-    /* ── Project filter: the highlight slides, old cards fade out, the rest glide into place ── */
-    const cards = $$('.proj'), filters = $$('.filters button'), count = $('#projCount'), total = $('#projTotal');
-    if (filters.length) {
-        const bar = filters[0].parentElement, grid = cards[0].parentElement, ease = 'cubic-bezier(.2,.8,.2,1)';
+    /* ── Filters for projects and certificates: the highlight slides, old cards fade out, the rest glide into place ── */
+    $$('.filters').forEach(bar => {
+        const certs = !!bar.closest('#certificates');
+        const cards = $$(certs ? '.cert' : '.proj'), filters = [...bar.children], total = $(certs ? '#certTotal' : '#projTotal'), count = certs ? null : $('#projCount');
+        const grid = cards[0].parentElement, ease = 'cubic-bezier(.2,.8,.2,1)';
         const thumb = document.createElement('span');
         thumb.className = 'thumb';
         bar.prepend(thumb);
@@ -247,7 +248,7 @@
         new ResizeObserver(place).observe(bar);
         document.fonts.ready.then(place);
 
-        // once the buttons come near the screen, load every project picture, so no filter shows an empty frame
+        // once the buttons come near the screen, load every picture, so no filter shows an empty frame
         new IntersectionObserver((e, me) => {
             if (!e[0].isIntersecting) return;
             me.disconnect();
@@ -307,7 +308,7 @@
             place();
             change();
         }));
-    }
+    });
 
     /* ── Pop-up for projects and certificates ── */
     const viewer = $('#viewer'), v = s => viewer.querySelector(s), stage = v('.v-stage'), vImg = v('img');

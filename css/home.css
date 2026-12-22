@@ -187,7 +187,7 @@ h1 span { display: block; }
 .thumb { position: absolute; left: 0; top: 0; height: 44px; border-radius: 10px; background: var(--pink); }
 .slides .thumb { transition: transform .42s var(--out), width .42s var(--out); }
 .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
-.proj[hidden] { display: none !important; }
+.proj[hidden], .cert[hidden] { display: none !important; }
 .proj-img { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--raised); }
 .proj-img img { backface-visibility: hidden; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--out); }
 .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .9rem; transition: opacity .2s; }
@@ -389,7 +389,7 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .js .proj-list .proj-info { translate: 16px 0; }
     .js .proj-list .in :is(.proj-img, .proj-info) { opacity: 1; translate: 0 0; transition: opacity .6s ease var(--d, 0s), translate .7s var(--out) var(--d, 0s), transform .25s ease-out; }
     /* once a filter has been used, the cards are moved by js/home.js alone */
-    .js .filtered .proj[data-reveal].in { transition: none; }
+    .js .filtered :is(.proj, .cert)[data-reveal].in { transition: none; }
     .js .filtered .proj.in :is(.proj-img, .proj-info) { opacity: 1; translate: none; transition: transform .25s ease-out; }
     .viewer[open] { animation: pop .35s var(--out); }
     .viewer[open]::backdrop { animation: fade .25s; }
@@ -460,6 +460,8 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .stats > div { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 14px; }
     .stats span { font-size: .92rem; line-height: 1.35; }
     .filters { width: 100%; }
+    .filters-wrap { flex-wrap: wrap; }
+    .filters-wrap button:nth-of-type(n + 4) { flex: 1 1 40%; }
     .filters button { flex: 1 1 auto; padding: 0 8px; font-size: .97rem; }
     .btn { padding: 0 20px; }
     .facts { column-gap: 20px; }
