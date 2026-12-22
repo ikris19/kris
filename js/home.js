@@ -247,6 +247,13 @@
         new ResizeObserver(place).observe(bar);
         document.fonts.ready.then(place);
 
+        // once the buttons come near the screen, load every project picture, so no filter shows an empty frame
+        new IntersectionObserver((e, me) => {
+            if (!e[0].isIntersecting) return;
+            me.disconnect();
+            cards.forEach(c => c.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }));
+        }, { rootMargin: '300px' }).observe(bar);
+
         let tag = '', turn = 0, running = [];
         const play = (el, frames, opts) => { const a = el.animate(frames, { easing: ease, ...opts }); running.push(a); return a; };
         const box = c => c.getBoundingClientRect();
@@ -268,7 +275,8 @@
 
             const leaving = shown().filter(c => !wanted(c) && near(box(c)));
             if (leaving.length) {
-                await Promise.all(leaving.map(c => play(c, [{ opacity: 0, transform: 'scale(.96)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {})));
+                leaving.forEach(c => play(c, [{ opacity: 0, transform: 'scale(.96)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }));
+                await new Promise(done => setTimeout(done, 150));       // a timer, so the filter works even where animations are paused
                 if (mine !== turn) return;      // another button was pressed meanwhile
             }
             // where everything is now, mid-movement included
