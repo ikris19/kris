@@ -31,7 +31,7 @@ ol, ul { list-style: none; }
 h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
 h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
-.total { margin-left: .15em; font-size: .55em; font-weight: 500; letter-spacing: 0; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.total { display: inline-block; margin-left: .15em; font-size: .55em; font-weight: 500; letter-spacing: 0; color: var(--leaf); font-variant-numeric: tabular-nums; }
 button { font: inherit; cursor: pointer; }
 .bi { display: inline-block; min-width: 1em; line-height: 1; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
@@ -179,12 +179,15 @@ h1 span { display: block; }
 .org-roles span { color: var(--soft); }
 
 /* ── Projects ── */
-.filters { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -4px; }
-.filters button { min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--soft); font-weight: 500; transition: color .2s, background-color .2s; }
+.filters { position: relative; display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: rgb(8 9 22 / .38); }
+.filters button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: transparent; color: var(--soft); font-weight: 500; white-space: nowrap; transition: color .25s; -webkit-tap-highlight-color: transparent; }
 .filters button:hover { color: var(--ink); }
-.filters [aria-pressed=true] { background: var(--bg); border-color: var(--edge); color: var(--ink); }
+.filters [aria-pressed=true], .filters [aria-pressed=true]:hover { color: #2b0c1e; }
+/* the highlight; js/home.js moves it under the chosen button */
+.thumb { position: absolute; left: 0; top: 0; height: 44px; border-radius: 10px; background: var(--pink); }
+.slides .thumb { transition: transform .42s var(--out), width .42s var(--out); }
 .proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 28px; }
-.proj[hidden] { display: none; }
+.proj[hidden] { display: none !important; }
 .proj-img { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--raised); }
 .proj-img img { backface-visibility: hidden; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--out); }
 .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .9rem; transition: opacity .2s; }
@@ -295,7 +298,7 @@ h1 span { display: block; }
     .org-roles li:hover strong { translate: 10px 0; }
     .org-roles li:hover span { translate: -10px 0; }
     .org-roles li:hover::before { opacity: 1; transform: none; }
-    .filters button:hover::before { opacity: 1; transform: none; }
+    .filters [aria-pressed=false]:hover::before { opacity: 1; transform: none; }
     .v-next:hover .bi { translate: 4px 0; }
     .v-prev:hover .bi { translate: -4px 0; }
     .v-close:hover .bi { rotate: 90deg; }
@@ -385,6 +388,9 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .js .proj-list :is(.proj-img, .proj-info) { opacity: 0; translate: -16px 0; }
     .js .proj-list .proj-info { translate: 16px 0; }
     .js .proj-list .in :is(.proj-img, .proj-info) { opacity: 1; translate: 0 0; transition: opacity .6s ease var(--d, 0s), translate .7s var(--out) var(--d, 0s), transform .25s ease-out; }
+    /* once a filter has been used, the cards are moved by js/home.js alone */
+    .js .filtered .proj[data-reveal].in { transition: none; }
+    .js .filtered .proj.in :is(.proj-img, .proj-info) { opacity: 1; translate: none; transition: transform .25s ease-out; }
     .viewer[open] { animation: pop .35s var(--out); }
     .viewer[open]::backdrop { animation: fade .25s; }
     .open .nav a { animation: up .4s var(--out) calc(var(--m, 0) * .04s) backwards; }
@@ -453,7 +459,8 @@ h1 .word b { display: inline-block; font-weight: inherit; transition: translate 
     .skills li { grid-template-columns: minmax(0, 1fr); }
     .stats > div { flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 14px; }
     .stats span { font-size: .92rem; line-height: 1.35; }
-    .filters button { padding: 0 13px; }
+    .filters { width: 100%; }
+    .filters button { flex: 1 1 auto; padding: 0 8px; font-size: .97rem; }
     .btn { padding: 0 20px; }
     .facts { column-gap: 20px; }
 }

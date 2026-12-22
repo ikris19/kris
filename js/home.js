@@ -230,33 +230,76 @@
         });
     }
 
-    /* ── Project filter: cards slide to their new places ── */
+    /* ── Project filter: the highlight slides, old cards fade out, the rest glide into place ── */
     const cards = $$('.proj'), filters = $$('.filters button'), count = $('#projCount'), total = $('#projTotal');
-    let tag = '';
-    const arrange = () => {
-        cards.forEach(c => { c.hidden = !c.dataset.tags.includes(tag); });
-        const n = cards.filter(c => !c.hidden).length;
-        if (count) count.textContent = n + ' projects';
-        if (total) { total.removeAttribute('data-count'); total.textContent = n; }
-    };
-    const rearrange = () => {
+    if (filters.length) {
+        const bar = filters[0].parentElement, grid = cards[0].parentElement, ease = 'cubic-bezier(.2,.8,.2,1)';
+        const thumb = document.createElement('span');
+        thumb.className = 'thumb';
+        bar.prepend(thumb);
+        const place = () => {
+            const on = filters.find(b => b.getAttribute('aria-pressed') === 'true');
+            thumb.style.width = on.offsetWidth + 'px';
+            thumb.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+        };
+        place();
+        requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('slides')));   // no slide on page load
+        new ResizeObserver(place).observe(bar);
+        document.fonts.ready.then(place);
+
+        let tag = '', turn = 0, running = [];
+        const play = (el, frames, opts) => { const a = el.animate(frames, { easing: ease, ...opts }); running.push(a); return a; };
         const box = c => c.getBoundingClientRect();
-        const before = new Map(cards.filter(c => !c.hidden).map(c => [c, box(c)]));
-        arrange();
-        if (calm) return;
-        // read every position first, then animate, so the browser lays the page out only once
-        const moves = cards.filter(c => !c.hidden).map(c => [c, before.get(c), box(c)]);
-        moves.forEach(([c, a, b]) => {
-            if (b.top > innerHeight && (!a || a.top > innerHeight)) return;
-            c.animate([a ? { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` } : { opacity: 0 }, { opacity: 1, transform: 'none' }],
-                { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        });
-    };
-    filters.forEach(btn => btn.addEventListener('click', () => {
-        filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
-        tag = btn.dataset.filter;
-        rearrange();
-    }));
+        const shown = () => cards.filter(c => !c.hidden);
+        const near = r => r.top < innerHeight + 80 && r.bottom > -80;
+        const wanted = c => c.dataset.tags.includes(tag);
+        const arrange = () => {
+            const n = cards.filter(wanted).length;
+            cards.forEach(c => { c.hidden = !wanted(c); });
+            if (count) count.textContent = n + ' projects';
+            if (total) { total.removeAttribute('data-count'); total.textContent = n; }
+        };
+        const change = async () => {
+            const mine = ++turn;
+            // these cards count as seen, so scrolling to them later doesn't fade them in a second time
+            grid.classList.add('filtered');
+            cards.forEach(c => { reveal.unobserve(c); c.classList.add('in'); });
+            if (calm) { arrange(); return; }
+
+            const leaving = shown().filter(c => !wanted(c) && near(box(c)));
+            if (leaving.length) {
+                await Promise.all(leaving.map(c => play(c, [{ opacity: 0, transform: 'scale(.96)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {})));
+                if (mine !== turn) return;      // another button was pressed meanwhile
+            }
+            // where everything is now, mid-movement included
+            const before = new Map(shown().map(c => [c, box(c)])), tall = grid.offsetHeight;
+            running.forEach(a => a.cancel());
+            running = [];
+            arrange();
+            // read all new positions first, then animate, so the page is laid out only once
+            const after = shown().map(c => [c, before.get(c), box(c)]), full = grid.offsetHeight;
+            const room = Math.max(0, innerHeight - box(grid).top) + 60;       // only the visible part needs to move
+            let late = 0;
+            after.forEach(([c, a, b]) => {
+                if (a) {
+                    if (near(a) || near(b)) play(c, [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 460 });
+                } else if (near(b)) {
+                    play(c, [{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60 + 35 * late++, fill: 'backwards' });
+                }
+            });
+            // what follows the projects glides too, instead of snapping
+            const from = Math.min(tall, room), to = Math.min(full, room);
+            if (Math.abs(from - to) > 4) play(grid, [{ height: from + 'px', overflow: 'clip' }, { height: to + 'px', overflow: 'clip' }], { duration: 460 });
+            if (total) play(total, [{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
+        };
+        filters.forEach(btn => btn.addEventListener('click', () => {
+            if (btn.dataset.filter === tag) return;
+            filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
+            tag = btn.dataset.filter;
+            place();
+            change();
+        }));
+    }
 
     /* ── Pop-up for projects and certificates ── */
     const viewer = $('#viewer'), v = s => viewer.querySelector(s), stage = v('.v-stage'), vImg = v('img');
