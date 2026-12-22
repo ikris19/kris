@@ -61,6 +61,9 @@
         h1.classList.add('split');
     }
 
+    // iPhones only show press effects on pages that listen for touches
+    document.addEventListener('touchstart', () => {}, { passive: true });
+
     /* ── Navigation ── */
     const top = $('#top'), menuBtn = $('#menuBtn'), nav = $('#nav'), links = $$('#nav a');
     new IntersectionObserver(e => top.classList.toggle('stuck', !e[0].isIntersecting)).observe($('#sentinel'));
@@ -282,8 +285,14 @@
         const thumb = document.createElement('span');
         thumb.className = 'thumb';
         bar.prepend(thumb);
+        let row = -1;
         const place = () => {
             const on = filters.find(b => b.getAttribute('aria-pressed') === 'true');
+            // to a button in the other row it fades over, instead of sliding across the buttons between them
+            const jump = row >= 0 && row !== on.offsetTop;
+            row = on.offsetTop;
+            thumb.style.transition = jump ? 'none' : '';
+            if (jump && !calm) thumb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
             thumb.style.width = on.offsetWidth + 'px';
             thumb.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
         };
@@ -317,6 +326,18 @@
             grid.classList.add('filtered');
             cards.forEach(c => { reveal.unobserve(c); c.classList.add('in'); });
             if (calm) { arrange(); return; }
+
+            // phones and tablets: old cards fade out, new ones fade in, and none ever slides over another
+            if (innerWidth <= 860 || matchMedia('(hover: none), (pointer: coarse)').matches) {
+                shown().filter(c => near(box(c))).forEach(c => play(c, [{ opacity: 0 }], { duration: 110, easing: 'ease-out', fill: 'forwards' }));
+                await new Promise(done => setTimeout(done, 110));
+                if (mine !== turn) return;
+                running.forEach(a => a.cancel());
+                running = [];
+                arrange();
+                shown().filter(c => near(box(c))).forEach(c => play(c, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, fill: 'backwards' }));
+                return;
+            }
 
             const leaving = shown().filter(c => !wanted(c) && near(box(c)));
             if (leaving.length) {
